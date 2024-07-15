@@ -939,7 +939,6 @@ export const Switch = ({ State }: any) => {
   );
 };
 export const SwitchY = ({ State }: any) => {
-  debugger;
   const [selectedTab, setSelectedTab] = useState<number>(0);
   const tabs = ["data", "errors", "globalError", "logs"];
   const [count, setCount] = useState(0);

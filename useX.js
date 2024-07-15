@@ -326,7 +326,7 @@ function useX(CL, Selectors) {
                     }
                 });
                 if (exports.xConfig.enableDebugging) {
-                    debugger;
+                   
                     var payload = __spreadArray([], props, true).length > 0 ? props : undefined;
                     if (__spreadArray([], props, true).length > 0)
                         payload = buildPayload(fn, __spreadArray([], props, true));
@@ -711,7 +711,7 @@ var Switch = function (_a) {
 exports.Switch = Switch;
 var SwitchY = function (_a) {
     var State = _a.State;
-    debugger;
+    
     var _b = (0, react_1.useState)(0), selectedTab = _b[0], setSelectedTab = _b[1];
     var tabs = ["data", "errors", "globalError", "logs"];
     var _c = (0, react_1.useState)(0), count = _c[0], setCount = _c[1];
