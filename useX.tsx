@@ -230,7 +230,7 @@ function getUnderscoreMethods<T extends Object>(
 export function useX<T extends Object, S extends Object>(
   CL: new () => T,
   Selectors?: new () => S
-): TReturnVal<T, S> & DeepReadonly<T> {
+): TReturnVal<T, S> & T {
   const [count, setCount] = useState(0);
   useEffect(() => {
     if (count > 0) {
