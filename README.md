@@ -2,7 +2,9 @@
 
 ### Easy State Management
 
-**x-plus** is a library that makes the state management easy for react. it offers a custom hook called **useX** that takes a class as prop and returns an object whose properties are **state** , **set**. **state** is an instance to class thats passed. and **set** takes a function (usually a method of the **state**) that changes the state.
+**x-plus** is a library that makes the state management easy for react. it offers a custom hook called **useX** that takes a class as prop which will be used to create state. usex returns an object of that class whose props can be directly used in the component.
+
+**note** - please make sure your class contains properties (data) and only non-async set functions. class should not contain any functions that get data but not set data. 
 
 ### Installation
 
