@@ -1,28 +1,17 @@
 import React, { Component, ReactNode } from "react";
 import "./App.css";
 export declare const xRefs: any;
+export declare const yRefs: any;
 export declare const xConfig: {
     enableDebugging: boolean;
     enableConsoleLogging: boolean;
     autoDestructureState: boolean;
 };
-export declare function getParentState<T>(CL: new () => T): {
-    state: T;
-    set: (actionMethod: Function, ...propsToAction: any) => void;
-    actions: MethodsOnly<T>;
-    stateChanged: number;
-    plus: (actionMethod: Function, ...propsToAction: any) => void;
-    dispatch: (actionMethod: Function, ...propsToAction: any) => void;
-    triggerEvent: (xEventobject: {
-        name: string;
-    }) => void;
-    xlog: (title: string, valueToLog: any) => void;
-    setX: (pathOfObjectToUpdate: string, newVal: any) => void;
-};
+export declare function getParentState<T, S>(CL: new () => T, Selectors?: new () => S): TReturnVal<T, S> & T;
 export declare const getX: typeof getParentState;
-export declare const x: typeof getParentState;
+export declare const getParentX: typeof getParentState;
 export declare const postMessage: (channelName: string, ...props: any) => void;
-export declare const callSet: (label: string, fn: Function, ...props: any) => void;
+export declare const dispatch: (label: string, fn: Function, ...props: any) => void;
 export declare const useXChannel: (channelName: string, callback?: (...props: any[]) => void) => (...props: any) => void;
 export declare const getListenerCount: (ChannelName: string) => number;
 export declare function getCallStack(splitIndex?: number): {
@@ -32,30 +21,31 @@ export declare function getCallStack(splitIndex?: number): {
 };
 export declare function findDiff(obj1: any, obj2: any, path?: string): Record<string, any>;
 export declare function useXOnAction(fnCallback: Function, actions: Function[]): void;
-type actionType = <T extends (...args: any[]) => any>(actionMethod: T, ...args: Parameters<T>) => ReturnType<T>;
-export declare function useX<T extends Object>(CL: new () => T): {
-    state: T;
-    set: actionType;
-    actions: MethodsOnly<T>;
-    stateChanged: number;
-    plus: actionType;
-    dispatch: actionType;
+declare type NonFunctionKeys<T> = {
+    [K in keyof T]: T[K] extends Function ? never : K;
+}[keyof T];
+declare type PropertiesOnly<T> = Pick<Readonly<T>, NonFunctionKeys<T>>;
+declare type TReturnVal<T, S> = {
+    setItem: (key: keyof PropertiesOnly<T>, newVal: any) => void;
     triggerEvent: (xEventobject: {
         name: string;
     }) => void;
     xlog: (title: string, valueToLog: any) => void;
-    setX: (pathOfObjectToUpdate: string, newVal: any) => void;
+    set: (pathOfObjectToUpdate: string, newVal: any) => void;
+    selectors: S;
+    setSilently: (key: keyof T, val: any) => void;
 };
-type MethodKeys<T> = {
+export declare function useX<T extends Object, S extends Object>(CL: new () => T, Selectors?: new () => S): TReturnVal<T, S> & T;
+declare type MethodKeys<T> = {
     [K in keyof T]: T[K] extends (...args: any[]) => any ? K : never;
 }[keyof T];
-type MethodsOnly<T> = Pick<T, MethodKeys<T>>;
+declare type MethodsOnly<T> = Pick<T, MethodKeys<T>>;
 export declare function buildActions<T>(label: string): {
     methods: MethodsOnly<T>;
 };
 export declare function setStateX<T>(obj: T, path: string, value: any): T;
-export declare const Collapsable: ({ children, label }: any) => import("react/jsx-runtime").JSX.Element;
-export declare const ErrorComponent: ({ Error, message }: any) => import("react/jsx-runtime").JSX.Element;
+export declare const Collapsable: ({ children, label, isUseXState }: any) => React.JSX.Element;
+export declare const ErrorComponent: ({ Error, message }: any) => React.JSX.Element;
 interface ErrorBoundaryProps {
     Error: (error: Error, message: string) => ReactNode;
     children?: any;
@@ -67,29 +57,31 @@ interface ErrorBoundaryState {
 export declare class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
     constructor(props: ErrorBoundaryProps);
     componentDidCatch(error: Error): void;
-    render(): import("react/jsx-runtime").JSX.Element;
+    render(): React.JSX.Element;
 }
-export declare const LabelRenderer: ({ label }: any) => import("react/jsx-runtime").JSX.Element;
-export declare const StateView: ({ state, boldFont, autoOpenFirstLevel, }: any) => import("react/jsx-runtime").JSX.Element;
-export declare const Switch: ({ State }: any) => import("react/jsx-runtime").JSX.Element;
-type TXDevToolsProps = {
+export declare const LabelRenderer: ({ label }: any) => React.JSX.Element;
+export declare const StateView: ({ state, boldFont, autoOpenFirstLevel, }: any) => React.JSX.Element;
+export declare const Switch: ({ State }: any) => React.JSX.Element;
+export declare const SwitchY: ({ State }: any) => React.JSX.Element;
+declare type TXDevToolsProps = {
     XIconPosition?: {
         left?: string;
         right?: string;
         top?: string;
         bottom?: string;
     };
+    keepOpen: boolean;
     enableConsoleLogging?: boolean;
     hideXPlusIcon?: boolean;
     enableDevTools?: boolean;
     children?: any;
     disableToggleESCKey?: boolean;
 };
-export declare function XPlusWrapper(props: TXDevToolsProps): import("react/jsx-runtime").JSX.Element;
-export declare const Treeview: ({ state, autoOpenFirstLevel }: any) => import("react/jsx-runtime").JSX.Element;
-export declare const UseXDevTools: ({ XIconPosition, enableConsoleLogging, hideXPlusIcon, disableToggleESCKey, }: TXDevToolsProps) => import("react/jsx-runtime").JSX.Element;
-export declare const ValueRenderer: ({ text }: any) => import("react/jsx-runtime").JSX.Element;
-export type RequestParamsType = {
+export declare function XPlusWrapper(props: TXDevToolsProps): React.JSX.Element;
+export declare const Treeview: ({ state, autoOpenFirstLevel }: any) => React.JSX.Element;
+export declare const UseXDevTools: ({ XIconPosition, enableConsoleLogging, keepOpen, hideXPlusIcon, disableToggleESCKey, }: TXDevToolsProps) => React.JSX.Element;
+export declare const ValueRenderer: ({ text }: any) => React.JSX.Element;
+export declare type RequestParamsType = {
     url: string;
     method: string;
     payload: any;
@@ -110,7 +102,7 @@ export declare const useXFetch: (url?: string, qsObj?: Object | null, method?: s
     callSilently: () => void;
     statusCode: number;
 };
-type Status = "idle" | "loading" | "success" | "error";
+declare type Status = "idle" | "loading" | "success" | "error";
 interface AsyncHookResult {
     isLoading: boolean;
     data: any | null;
@@ -120,15 +112,26 @@ interface AsyncHookResult {
 }
 export declare const useXAsync: (asyncFunction: (...args: any[]) => any) => AsyncHookResult;
 export declare function hasNonEmptyValue(obj: any): boolean;
-export declare function useXForm<T>(Obj: T, validateForm: Function): {
-    data: T;
-    errors: T;
-    resetForm: (resetWith?: any) => void;
-    setData: (fn: Function) => void;
-    setErrors: (fn: Function) => void;
-    validate: () => boolean;
-    resetErrors: () => any;
+export declare type XFormErrors<T> = {
+    [K in keyof T]: T[K] extends object ? XFormErrors<T[K]> : string;
 };
+declare type ValidationFunction<T> = (data: T, errors: XFormErrors<T>) => any;
+declare type YReturnType<T> = {
+    logs: any[];
+    data: T;
+    errors: XFormErrors<T>;
+    set: (path: string, newVal: string) => void;
+    setItem: (key: keyof T, newVal: any) => void;
+    resetForm: (resetWith?: T) => void;
+    setData: (fn: () => void) => void;
+    setErrors: (fn: () => void) => void;
+    globalError: string;
+    setGlobalError: React.Dispatch<React.SetStateAction<string>>;
+    validate: () => boolean;
+    resetErrors: () => T;
+};
+export declare function useXForm<T extends Object>(CL: new () => T, validateForm: ValidationFunction<T>): YReturnType<T>;
+export declare function getParentXForm<T>(CL: new () => T): any;
 export declare function useQ<T>(val: T): {
     val: T;
     set: (newVal: T) => void;
@@ -151,3 +154,4 @@ export declare function usePagination(initialPage?: number, initialTotalPages?: 
 export declare function hasScrollReachedTheEnd(event: any, reverse?: boolean): boolean;
 export declare function deepClone(obj: any): any;
 export {};
+//# sourceMappingURL=useX.d.ts.map

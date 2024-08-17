@@ -13,21 +13,7 @@ const listeners: any = {
 export function getParentState<T, S>(
   CL: new () => T,
   Selectors?: new () => S
-): {
-  state: T;
-  set: (actionMethod: Function, ...propsToAction: any) => void;
-  actions: MethodsOnly<T>;
-  name: string;
-  stateChanged: number;
-  refs: any;
-  // onPlus: Function;
-  plus: (actionMethod: Function, ...propsToAction: any) => void;
-  dispatch: (actionMethod: Function, ...propsToAction: any) => void;
-  triggerEvent: (xEventobject: { name: string }) => void;
-  xlog: (title: string, valueToLog: any) => void;
-  selectors: S;
-  setX: (pathOfObjectToUpdate: string, newVal: any) => void;
-} {
+): TReturnVal<T, S> & T {
   //
 
   let label = CL.name;
@@ -39,24 +25,18 @@ export function getParentState<T, S>(
     );
   }
   return {
-    state: item.state,
-    set: item.set,
-    plus: item.set,
-    name: item.label,
-    refs: item.refs,
-    // onPlus: item.onPlus,
-    stateChanged: item.count,
-    actions: item.actions,
-    dispatch: item.set,
+    ...item.state,
+    ...item.actions,
+    set: item.dispatch,
+    setItem: item.setItem,
+    dispatch: item.dispatch,
     selectors: item.selectors,
     triggerEvent: item.triggerEvent,
     xlog: item.log,
-    setX: item.setX,
   };
 }
 
 export const getX = getParentState;
-export const x = getParentState;
 export const getParentX = getParentState;
 
 interface Channel {
@@ -73,7 +53,7 @@ export const postMessage = (channelName: string, ...props: any) => {
 };
 
 export const dispatch = (label: string, fn: Function, ...props: any) => {
-  xRefs[label]?.set(fn, ...props);
+  xRefs[label]?.dispatch?.(fn, ...props);
 };
 
 export const useXChannel = (
@@ -111,17 +91,21 @@ export const useXChannel = (
 export const getListenerCount = (ChannelName: string) => {
   return channels[ChannelName]?.length || 0;
 };
-export function getCallStack(splitIndex = 3) {
+export function getCallStack(splitIndex = 4) {
   const stack = new Error().stack;
+
   const stackLines = stack?.split("\n")[splitIndex]?.trim()?.split("(") || [];
+
   const functionName =
     stackLines?.length > 1
       ? stackLines?.[0]?.split(" ")[1].trim()
       : "Anonymous";
+
   const fileNameLineNumber = stackLines?.[stackLines?.length > 1 ? 1 : 0];
   const fileNames = fileNameLineNumber?.split("?")?.[0]?.split("/");
   const fileName = fileNames?.[fileNames?.length - 1];
   const lineNumber = fileNameLineNumber?.split("?")?.[1]?.split(":")?.[1];
+
   return {
     functionName,
     fileName,
@@ -203,24 +187,50 @@ type actionType = <T extends (...args: any[]) => any>(
   ...args: Parameters<T>
 ) => ReturnType<T>;
 
+type NonFunctionKeys<T> = {
+  [K in keyof T]: T[K] extends Function ? never : K;
+}[keyof T];
+
+type Key<T> = keyof T;
+type PropertiesOnly<T> = Pick<Readonly<T>, NonFunctionKeys<T>>;
+type DeepReadonly<T> = T extends Function
+  ? T
+  : T extends object
+  ? { readonly [K in keyof T]: DeepReadonly<T[K]> }
+  : T;
+
+type TReturnVal<T, S> = {
+  setItem: (key: keyof PropertiesOnly<T>, newVal: any) => void;
+  triggerEvent: (xEventobject: { name: string }) => void;
+  xlog: (title: string, valueToLog: any) => void;
+  set: (pathOfObjectToUpdate: string, newVal: any) => void;
+  selectors: S;
+  setSilently: (key: keyof T, val: any) => void;
+};
+
+type MethodsWithUnderscore<T extends Object> = {
+  [K in keyof T as K extends `_${string}` ? K : never]: T[K];
+};
+
+function getUnderscoreMethods<T extends Object>(
+  obj: any,
+  name: string
+): MethodsWithUnderscore<T> {
+  const underscoreMethods: any = {};
+  const methods = getMethodNames(obj);
+  methods.forEach((method: any) => {
+    if (method.startsWith("_") && typeof obj[method] === "function") {
+      underscoreMethods[method] = obj[method].bind(xRefs[name].state);
+    }
+  });
+
+  return underscoreMethods as MethodsWithUnderscore<T>;
+}
+
 export function useX<T extends Object, S extends Object>(
   CL: new () => T,
   Selectors?: new () => S
-): {
-  state: T;
-  set: actionType;
-  actions: MethodsOnly<T>;
-  stateChanged: number;
-  // onPlus: Function;
-  refs: any;
-  plus: actionType;
-  name: string;
-  dispatch: actionType;
-  triggerEvent: (xEventobject: { name: string }) => void;
-  xlog: (title: string, valueToLog: any) => void;
-  setX: (pathOfObjectToUpdate: string, newVal: any) => void;
-  selectors: S;
-} {
+): TReturnVal<T, S> & T {
   const [count, setCount] = useState(0);
   useEffect(() => {
     if (count > 0) {
@@ -256,7 +266,7 @@ export function useX<T extends Object, S extends Object>(
     if (!xRefs[label]) {
       intiate();
     }
-    xRefs[label].set = (fn: Function, ...props: any) => {
+    xRefs[label].dispatch = (fn: Function, ...props: any) => {
       const timeStart = Date.now();
 
       const copy = deepClone(xRefs[label].state);
@@ -301,6 +311,7 @@ export function useX<T extends Object, S extends Object>(
         });
 
         if (xConfig.enableDebugging) {
+          debugger;
           let payload = [...props].length > 0 ? props : undefined;
           if ([...props].length > 0) payload = buildPayload(fn, [...props]);
           const log = {
@@ -348,17 +359,18 @@ export function useX<T extends Object, S extends Object>(
         );
       }
     };
-    xRefs[label].setX = (pathOfObjectToUpdate: string, value: any) => {
+    xRefs[label].set = (
+      pathOfObjectToUpdate: string,
+      value: any,
+      nameOfSetOperation: string = "",
+      stackTraceIndex = 4
+    ) => {
       const timeStart = Date.now();
       let errorOccured = false;
       let errorMessage = "";
       try {
         if (typeof pathOfObjectToUpdate === "string") {
-          setStateX(
-            xRefs[label].state,
-            pathOfObjectToUpdate.split(".").slice(1).join("."),
-            value
-          );
+          setStateX(xRefs[label].state, pathOfObjectToUpdate, value);
         }
       } catch (e: any) {
         console.error(e);
@@ -367,7 +379,8 @@ export function useX<T extends Object, S extends Object>(
       }
 
       const updateSet = () => {
-        let { fileName, functionName, lineNumber }: any = getCallStack();
+        let { fileName, functionName, lineNumber }: any =
+          getCallStack(stackTraceIndex);
         let fname = fileName.split("/")[fileName.split("/").length - 1];
         let changeList: any = {};
 
@@ -375,13 +388,13 @@ export function useX<T extends Object, S extends Object>(
 
         const log = {
           fileName: fname.split("?")[0],
-          functionName: functionName || "SetX",
+          functionName: functionName || "set",
           lineNumber,
           changeList,
           payload: value,
           at: formatTime(new Date()),
           index: xRefs[label].index + 1,
-          name: "setX",
+          name: nameOfSetOperation || "set",
           errorOccured,
           errorMessage,
           duration: Date.now() - timeStart + " ms",
@@ -407,9 +420,11 @@ export function useX<T extends Object, S extends Object>(
         }
       }
     };
+    xRefs[label].getActions = getUnderscoreMethods(xRefs[label].state, label);
 
     // xRefs[label].actionEvents = xEvents(getMethodNames(xRefs[label].actions));
   };
+
   setAgain();
   useEffect(() => {
     setAgain();
@@ -434,19 +449,28 @@ export function useX<T extends Object, S extends Object>(
 
   //
   return {
-    state: xRefs[label].state,
-    set: xRefs[label].set,
-    name: xRefs[label],
-    dispatch: xRefs[label].set,
-    actions: xRefs[label].actions,
-    stateChanged: count,
-    plus: xRefs[label].set,
-    refs: xRefs[label].refs,
-    // onPlus: xRefs[label].onPlus,
+    // state: xRefs[label].state,
+    // set: xRefs[label].set,
+    // name: xRefs[label],
+    // dispatch: xRefs[label].dispatch,
+    // actions: xRefs[label].actions,
+    // stateChanged: count,
+    // plus: xRefs[label].set,
+    // refs: xRefs[label].refs,
+    // // onPlus: xRefs[label].onPlus,
+    setSilently: (key: string, val: any) => {
+      xRefs[label].state[key] = val;
+    },
     triggerEvent: xRefs[label].triggerEvent,
     xlog: xRefs[label].xlog,
+    setItem: (key: keyof PropertiesOnly<typeof CL>, newVal: any) => {
+      xRefs[label].set(key, newVal, "setItem", 5);
+    },
     selectors: xRefs[label].selectors,
-    setX: xRefs[label].setX,
+    set: xRefs[label].set,
+    ...xRefs[label].state,
+    ...xRefs[label].actions,
+    ...xRefs[label].getActions,
   };
 }
 
@@ -463,7 +487,7 @@ export function buildActions<T>(label: string): {
   let actions: any = {};
   methods.forEach((item: any) => {
     actions[item] = function (...props: any) {
-      xRefs[label].set(xRefs[label].state[item], ...props);
+      xRefs[label]?.dispatch?.(xRefs[label].state[item], ...props);
     };
   });
 
@@ -787,10 +811,10 @@ export const Switch = ({ State }: any) => {
                       // background: "#EFEFEF",
                     }}
                   >
-                    {log.functionName}()
+                    {/* {log.functionName}() */}
                   </span>{" "}
                   <span style={{ color: "#777" }}></span>
-                  <span style={{ float: "right" }}>
+                  <span style={{}}>
                     <TimeRenderer time={log.at} />
                   </span>
                 </div>
@@ -810,6 +834,7 @@ export const Switch = ({ State }: any) => {
                       [log.name]: {
                         changes: log.changeList,
                         payload: log.payload,
+                        "Called By": log.functionName,
                         from: log.fileName,
                         "triggered at": formatTimeExtended(log.at),
                       },
@@ -902,7 +927,10 @@ export const Switch = ({ State }: any) => {
         )}{" "}
         {State?.xlogs &&
           State?.xlogs.map((log: any, i: number) => (
-            <div key={State.xlogs.length - i}>
+            <div
+              key={State.xlogs.length - i}
+              style={{ borderBottom: "1px solid #EEE" }}
+            >
               <StateView state={log} />
             </div>
           ))}
@@ -980,7 +1008,7 @@ export const SwitchY = ({ State }: any) => {
         )}
 
         {State.logs.map((log: any, index: number) => (
-          <div key={index}>
+          <div key={index} style={{ borderBottom: "1px solid #EEE" }}>
             {" "}
             <StateView state={log} />
           </div>
@@ -1359,7 +1387,7 @@ export const UseXDevTools = ({
             background: "white",
             transition: "right 0.2s ",
             top: 0,
-            right: showTools ? "0px" : "-400px",
+            right: showTools ? "0px" : "-420px",
             color: "#444",
             overflow: "auto",
             boxShadow: "rgb(202 204 204) 0px 0px 10px 0px",
@@ -1371,7 +1399,7 @@ export const UseXDevTools = ({
           <div
             style={{
               textAlign: "center",
-              background: "white)",
+              background: "white",
               borderLeft: "1px solid #CCC",
               padding: "10px",
             }}
@@ -1406,7 +1434,7 @@ export const UseXDevTools = ({
                 <ErrorBoundary Error={ErrorComponent}>
                   <div key={key}>
                     <Collapsable
-                      label={key + " (Y)"}
+                      label={key + " (XForm)"}
                       state={stateValue}
                       isUseXState={false}
                     >
@@ -1806,12 +1834,18 @@ export function hasNonEmptyValue(obj: any) {
   }
   return false;
 }
-type ValidationFunction<T> = (data: T, errors: T) => void;
+
+export type XFormErrors<T> = {
+  [K in keyof T]: T[K] extends object ? XFormErrors<T[K]> : string;
+};
+type ValidationFunction<T> = (data: T, errors: XFormErrors<T>) => any;
 
 type YReturnType<T> = {
   logs: any[];
   data: T;
-  errors: T;
+  errors: XFormErrors<T>;
+  set: (path: string, newVal: string) => void;
+  setItem: (key: keyof T, newVal: any) => void;
   resetForm: (resetWith?: T) => void;
   setData: (fn: () => void) => void;
   setErrors: (fn: () => void) => void;
@@ -1821,21 +1855,50 @@ type YReturnType<T> = {
   resetErrors: () => T;
 };
 
-export function useY<T>(
+// type Setters<T> = {
+//   [K in keyof T as `set${Capitalize<string & K>}`]: (val: any) => void;
+// };
+
+// function generateSetters<T>(props: new ()=> T, set: Function): Setters<T> {
+//   const setters: any = {};
+
+//   for (const key in props) {
+//     if (Object.prototype.hasOwnProperty.call(props, key)) {
+//       const capitalizedKey = key.charAt(0).toUpperCase() + key.slice(1);
+//       const setterName = `set${capitalizedKey}` as `set${Capitalize<
+//         string & typeof key
+//       >}`;
+//       setters[setterName] = (newVal: any) => {
+//         set(() => {
+//           props[key] = newVal;
+//         });
+//       };
+//     }
+//   }
+
+//   return setters as Setters<T>;
+// }
+
+// Example usage:
+
+/// set("a", 10);
+/// set();
+///
+export function useXForm<T extends Object>(
   CL: new () => T,
   validateForm: ValidationFunction<T>
 ): YReturnType<T> {
   const name = CL.name;
-  const [globalError, setGlobalError] = useState<string>("");
+  const [globalError, setGlobalError] = useState<any[]>([]);
 
   const [data, setD] = useState<T>(new CL());
   const [showValidations, setShowValidations] = useState(false);
 
-  const resetErrors = (): T => {
+  const resetErrors = (): XFormErrors<T> => {
     return resetPrimitiveValues(deepClone(data));
   };
 
-  const [errors, setE] = useState<T>(resetErrors());
+  const [errors, setE] = useState<XFormErrors<T>>(resetErrors());
   const [count, setCount] = useState(0);
 
   const setData = (fn: () => void) => {
@@ -1897,9 +1960,20 @@ export function useY<T>(
     setErrors,
     globalError,
     setGlobalError,
+    set: (path: string, newVal: any) => {
+      setData(() => {
+        setStateX(data, path, newVal);
+      });
+    },
+    setItem: (key: keyof typeof data, newVal: any) => {
+      setData(() => {
+        data[key] = newVal;
+      });
+    },
     validate: (): boolean => {
-      validateForm(data, errors);
+      const _globalError = validateForm(data, errors);
       setShowValidations(true);
+      _globalError && setGlobalError(_globalError);
       setCount(count + 1);
 
       if (hasNonEmptyValue(errors)) {
@@ -1911,65 +1985,67 @@ export function useY<T>(
     resetErrors,
   };
   return yRefs[name];
+  /// { }
+  /// errors["test.test2"];
 }
 
-export function getY<T>(CL: new () => T): YReturnType<T> {
+export function getParentXForm<T>(CL: new () => T) {
   return yRefs[CL.name];
 }
 
-export function useXForm<T>(Obj: T, validateForm: Function) {
-  const [data, setD] = useState<T>(Obj);
-  const [showValidations, setShowValidations] = useState(false);
-  const resetErrors = () => {
-    return resetPrimitiveValues(deepClone(data));
-  };
-  const [errors, setE] = useState<T>(resetErrors());
-  const [count, setCount] = useState(0);
+// export function useXForm<T>(Obj: T, validateForm: Function) {
+//   const [data, setD] = useState<T>(Obj);
+//   const [showValidations, setShowValidations] = useState(false);
+//   const resetErrors = () => {
+//     return resetPrimitiveValues(deepClone(data));
+//   };
+//   const [errors, setE] = useState<T>(resetErrors());
+//   const [count, setCount] = useState(0);
 
-  const setData = (fn: Function) => {
-    typeof fn === "function" && fn();
-    resetErrors();
-    showValidations && validateForm(data, errors);
-    if (hasNonEmptyValue(errors)) {
-    } else {
-      setShowValidations(false);
-    }
-    setCount(count + 1);
-    //@ts-ignore
-    setD(Array.isArray(data) ? [...data] : { ...data });
-  };
-  const setErrors = (fn: Function) => {
-    typeof fn === "function" && fn();
-    setCount(count + 1);
-    setE({ ...errors });
-  };
+//   const setData = (fn: Function) => {
+//     typeof fn === "function" && fn();
+//     resetErrors();
+//     showValidations && validateForm(data, errors);
+//     if (hasNonEmptyValue(errors)) {
+//     } else {
+//       setShowValidations(false);
+//     }
+//     setCount(count + 1);
+//     //@ts-ignore
+//     setD(Array.isArray(data) ? [...data] : { ...data });
+//   };
+//   const setErrors = (fn: Function) => {
+//     typeof fn === "function" && fn();
+//     setCount(count + 1);
+//     setE({ ...errors });
+//   };
 
-  return {
-    data,
-    errors,
-    resetForm: (resetWith: any = Obj) => {
-      setD(resetWith);
-      setTimeout(() => resetErrors(), 100);
-    },
-    setData,
-    // showErrors: showValidations,
-    // setShowErros: setShowValidations,
-    setErrors,
+//   return {
+//     data,
+//     errors,
+//     resetForm: (resetWith: any = Obj) => {
+//       setD(resetWith);
+//       setTimeout(() => resetErrors(), 100);
+//     },
+//     setData,
+//     // showErrors: showValidations,
+//     // setShowErros: setShowValidations,
+//     setErrors,
 
-    validate: (): boolean => {
-      validateForm(data, errors);
-      setShowValidations(true);
-      setCount(count + 1);
+//     validate: (): boolean => {
+//       validateForm(data, errors);
+//       setShowValidations(true);
+//       setCount(count + 1);
 
-      if (hasNonEmptyValue(errors)) {
-        return false;
-      } else {
-        return true;
-      }
-    },
-    resetErrors,
-  };
-}
+//       if (hasNonEmptyValue(errors)) {
+//         return false;
+//       } else {
+//         return true;
+//       }
+//     },
+//     resetErrors,
+//   };
+// }
 
 function resetPrimitiveValues(obj: any) {
   // Base case: if obj is not an object, return an empty string
@@ -2221,9 +2297,20 @@ function objFromArray(keys: string[], values: any) {
   return result;
 }
 
+// function buildFakePropsByIndex(length: number) {
+//   let t = [];
+//   for (let i = 1; i < length+1; i++) {
+//     t.push("prop" + i);
+//   }
+//   return t;
+// }
+
 function buildPayload(fn: Function, props: any[]) {
   try {
-    return objFromArray(getFunctionParameterNames(fn), props);
+    const params = getFunctionParameterNames(fn);
+    return params.join("").trim().split("").length > 0
+      ? objFromArray(params, props)
+      : props;
   } catch (e) {
     return props;
   }
