@@ -21,14 +21,11 @@ export declare function getCallStack(splitIndex?: number): {
 };
 export declare function findDiff(obj1: any, obj2: any, path?: string): Record<string, any>;
 export declare function useXOnAction(fnCallback: Function, actions: Function[]): void;
-type NonFunctionKeys<T> = {
+declare type NonFunctionKeys<T> = {
     [K in keyof T]: T[K] extends Function ? never : K;
 }[keyof T];
-type PropertiesOnly<T> = Pick<Readonly<T>, NonFunctionKeys<T>>;
-type DeepReadonly<T> = T extends Function ? T : T extends object ? {
-    readonly [K in keyof T]: DeepReadonly<T[K]>;
-} : T;
-type TReturnVal<T, S> = {
+declare type PropertiesOnly<T> = Pick<Readonly<T>, NonFunctionKeys<T>>;
+declare type TReturnVal<T, S> = {
     setItem: (key: keyof PropertiesOnly<T>, newVal: any) => void;
     triggerEvent: (xEventobject: {
         name: string;
@@ -38,17 +35,17 @@ type TReturnVal<T, S> = {
     selectors: S;
     setSilently: (key: keyof T, val: any) => void;
 };
-export declare function useX<T extends Object, S extends Object>(CL: new () => T, Selectors?: new () => S): TReturnVal<T, S> & DeepReadonly<T>;
-type MethodKeys<T> = {
+export declare function useX<T extends Object, S extends Object>(CL: new () => T, Selectors?: new () => S): TReturnVal<T, S> & T;
+declare type MethodKeys<T> = {
     [K in keyof T]: T[K] extends (...args: any[]) => any ? K : never;
 }[keyof T];
-type MethodsOnly<T> = Pick<T, MethodKeys<T>>;
+declare type MethodsOnly<T> = Pick<T, MethodKeys<T>>;
 export declare function buildActions<T>(label: string): {
     methods: MethodsOnly<T>;
 };
 export declare function setStateX<T>(obj: T, path: string, value: any): T;
-export declare const Collapsable: ({ children, label, isUseXState }: any) => import("react/jsx-runtime").JSX.Element;
-export declare const ErrorComponent: ({ Error, message }: any) => import("react/jsx-runtime").JSX.Element;
+export declare const Collapsable: ({ children, label, isUseXState }: any) => React.JSX.Element;
+export declare const ErrorComponent: ({ Error, message }: any) => React.JSX.Element;
 interface ErrorBoundaryProps {
     Error: (error: Error, message: string) => ReactNode;
     children?: any;
@@ -60,13 +57,13 @@ interface ErrorBoundaryState {
 export declare class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
     constructor(props: ErrorBoundaryProps);
     componentDidCatch(error: Error): void;
-    render(): import("react/jsx-runtime").JSX.Element;
+    render(): React.JSX.Element;
 }
-export declare const LabelRenderer: ({ label }: any) => import("react/jsx-runtime").JSX.Element;
-export declare const StateView: ({ state, boldFont, autoOpenFirstLevel, }: any) => import("react/jsx-runtime").JSX.Element;
-export declare const Switch: ({ State }: any) => import("react/jsx-runtime").JSX.Element;
-export declare const SwitchY: ({ State }: any) => import("react/jsx-runtime").JSX.Element;
-type TXDevToolsProps = {
+export declare const LabelRenderer: ({ label }: any) => React.JSX.Element;
+export declare const StateView: ({ state, boldFont, autoOpenFirstLevel, }: any) => React.JSX.Element;
+export declare const Switch: ({ State }: any) => React.JSX.Element;
+export declare const SwitchY: ({ State }: any) => React.JSX.Element;
+declare type TXDevToolsProps = {
     XIconPosition?: {
         left?: string;
         right?: string;
@@ -80,11 +77,11 @@ type TXDevToolsProps = {
     children?: any;
     disableToggleESCKey?: boolean;
 };
-export declare function XPlusWrapper(props: TXDevToolsProps): import("react/jsx-runtime").JSX.Element;
-export declare const Treeview: ({ state, autoOpenFirstLevel }: any) => import("react/jsx-runtime").JSX.Element;
-export declare const UseXDevTools: ({ XIconPosition, enableConsoleLogging, keepOpen, hideXPlusIcon, disableToggleESCKey, }: TXDevToolsProps) => import("react/jsx-runtime").JSX.Element;
-export declare const ValueRenderer: ({ text }: any) => import("react/jsx-runtime").JSX.Element;
-export type RequestParamsType = {
+export declare function XPlusWrapper(props: TXDevToolsProps): React.JSX.Element;
+export declare const Treeview: ({ state, autoOpenFirstLevel }: any) => React.JSX.Element;
+export declare const UseXDevTools: ({ XIconPosition, enableConsoleLogging, keepOpen, hideXPlusIcon, disableToggleESCKey, }: TXDevToolsProps) => React.JSX.Element;
+export declare const ValueRenderer: ({ text }: any) => React.JSX.Element;
+export declare type RequestParamsType = {
     url: string;
     method: string;
     payload: any;
@@ -105,7 +102,7 @@ export declare const useXFetch: (url?: string, qsObj?: Object | null, method?: s
     callSilently: () => void;
     statusCode: number;
 };
-type Status = "idle" | "loading" | "success" | "error";
+declare type Status = "idle" | "loading" | "success" | "error";
 interface AsyncHookResult {
     isLoading: boolean;
     data: any | null;
@@ -115,11 +112,11 @@ interface AsyncHookResult {
 }
 export declare const useXAsync: (asyncFunction: (...args: any[]) => any) => AsyncHookResult;
 export declare function hasNonEmptyValue(obj: any): boolean;
-export type XFormErrors<T> = {
+export declare type XFormErrors<T> = {
     [K in keyof T]: T[K] extends object ? XFormErrors<T[K]> : string;
 };
-type ValidationFunction<T> = (data: T, errors: XFormErrors<T>) => any;
-type YReturnType<T> = {
+declare type ValidationFunction<T> = (data: T, errors: XFormErrors<T>) => any;
+declare type YReturnType<T> = {
     logs: any[];
     data: T;
     errors: XFormErrors<T>;
@@ -157,3 +154,4 @@ export declare function usePagination(initialPage?: number, initialTotalPages?: 
 export declare function hasScrollReachedTheEnd(event: any, reverse?: boolean): boolean;
 export declare function deepClone(obj: any): any;
 export {};
+//# sourceMappingURL=useX.d.ts.map

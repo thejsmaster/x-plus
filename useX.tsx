@@ -53,7 +53,7 @@ export const postMessage = (channelName: string, ...props: any) => {
 };
 
 export const dispatch = (label: string, fn: Function, ...props: any) => {
-  xRefs[label]?.dispatch(fn, ...props);
+  xRefs[label]?.dispatch?.(fn, ...props);
 };
 
 export const useXChannel = (
@@ -487,7 +487,7 @@ export function buildActions<T>(label: string): {
   let actions: any = {};
   methods.forEach((item: any) => {
     actions[item] = function (...props: any) {
-      xRefs[label].dispatch(xRefs[label].state[item], ...props);
+      xRefs[label]?.dispatch?.(xRefs[label].state[item], ...props);
     };
   });
 

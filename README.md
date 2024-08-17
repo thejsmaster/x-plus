@@ -17,7 +17,7 @@ npm install x-plus
 https://stackblitz.com/edit/vitejs-vite-yecopw?file=src%2FApp.tsx&terminal=dev
 
 With Devtools enabled :
-https://stackblitz.com/edit/vitejs-vite-og4cza?file=src%2Findex.css&terminal=dev
+https://stackblitz.com/edit/vitejs-vite-og4cza?file=src%2FApp.tsx&terminal=dev
 
 ### Usage
 
@@ -27,26 +27,39 @@ import { useEffect } from "react";
 
 class Counter {
   count = 0;
+  address = {
+    home: {
+      street: "Test street",
+      country: "Test Country",
+      state: "Test State",
+    },
+  };
   incr() {
     this.count++;
   }
-  memos = {
-    countPlus2: 0,
-  };
-  onChange() {
-    this.memos.countPlus2 = this.count + 2;
+  setStreet(val: string) {
+    this.address.home.street = val;
   }
 }
 
 function App() {
-  const { state, set, stateChanged } = useX(Counter);
+  const { count, incr, address, setStreet } = useX(Counter);
   useEffect(() => {
-    console.log("state changed");
-  }, [stateChanged]);
+    console.log("count changed");
+  }, [count]);
+  useEffect(() => {
+    console.log("address changed");
+  }, [address]);
   return (
     <>
-      <div> {state.count}</div> <div>Memo: {state.memos.countPlus2}</div>
-      <button onClick={() => set(state.incr)}>Click to increment</button>
+      <div> {count}</div>
+      <button onClick={incr}>Click to increment</button>
+      <br />
+      <input
+        type="text"
+        value={address.home.street}
+        onChange={(e) => setStreet(e.currentTarget.value)}
+      />
     </>
   );
 }
@@ -54,54 +67,6 @@ function App() {
 export default App;
 ```
 
-### API
-
-### useX
-
-it's a custom hook that connects a class with a component. it returns instance of that class that can be used in a component.
-
-```typescript
-import { useX } from "x-plus";
-```
-
-**Usage**
-
-Building State:
-
-```typescript
-class Counter {
-  count = 0;
-  incr() {
-    this.count++;
-  }
-  memos = {
-    countPlus2: 0,
-  };
-  onChange() {
-    this.memos.countPlus2 = this.count + 2;
-  }
-}
-```
-
-in component file. similar to useState except it returns an object.
-
-```typescript
-const { state, set } = useX(Counter);
-```
-
-in html:
-
-```jsx
-<div onClick={() => set(state.incr)}>{state.count} </div>
-```
-
-in the line above, **set** method takes a function. and calls it which updates the count value. and it renders that portion of the html that's changed.
-
 ## Contributing
 
 Contributions are always welcome! If you find a bug or want to add a feature, please open an issue or submit a pull request.
-
-Before submitting a pull request, please make sure to:
-
-- Add tests for any new functionality.
-- Update the README.md file to include any new options or changes to the API.

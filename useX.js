@@ -1,79 +1,26 @@
 "use strict";
-var __extends = (this && this.__extends) || (function () {
-    var extendStatics = function (d, b) {
-        extendStatics = Object.setPrototypeOf ||
-            ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
-            function (d, b) { for (var p in b) if (Object.prototype.hasOwnProperty.call(b, p)) d[p] = b[p]; };
-        return extendStatics(d, b);
-    };
-    return function (d, b) {
-        if (typeof b !== "function" && b !== null)
-            throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics(d, b);
-        function __() { this.constructor = d; }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
-    };
-})();
-var __assign = (this && this.__assign) || function () {
-    __assign = Object.assign || function(t) {
-        for (var s, i = 1, n = arguments.length; i < n; i++) {
-            s = arguments[i];
-            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
-                t[p] = s[p];
-        }
-        return t;
-    };
-    return __assign.apply(this, arguments);
-};
-var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
-    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
-    return new (P || (P = Promise))(function (resolve, reject) {
-        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
-        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
-        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
-        step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-};
-var __generator = (this && this.__generator) || function (thisArg, body) {
-    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g;
-    return g = { next: verb(0), "throw": verb(1), "return": verb(2) }, typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
-    function verb(n) { return function (v) { return step([n, v]); }; }
-    function step(op) {
-        if (f) throw new TypeError("Generator is already executing.");
-        while (g && (g = 0, op[0] && (_ = 0)), _) try {
-            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
-            if (y = 0, t) op = [op[0] & 2, t.value];
-            switch (op[0]) {
-                case 0: case 1: t = op; break;
-                case 4: _.label++; return { value: op[1], done: false };
-                case 5: _.label++; y = op[1]; op = [0]; continue;
-                case 7: op = _.ops.pop(); _.trys.pop(); continue;
-                default:
-                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
-                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
-                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
-                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
-                    if (t[2]) _.ops.pop();
-                    _.trys.pop(); continue;
-            }
-            op = body.call(thisArg, _);
-        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
-        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
-    }
-};
-var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
-    if (pack || arguments.length === 2) for (var i = 0, l = from.length, ar; i < l; i++) {
-        if (ar || !(i in from)) {
-            if (!ar) ar = Array.prototype.slice.call(from, 0, i);
-            ar[i] = from[i];
-        }
-    }
-    return to.concat(ar || Array.prototype.slice.call(from));
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    Object.defineProperty(o, k2, { enumerable: true, get: function() { return m[k]; } });
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+    __setModuleDefault(result, mod);
+    return result;
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.deepClone = exports.hasScrollReachedTheEnd = exports.usePagination = exports.xEvents = exports.useQ = exports.getParentXForm = exports.useXForm = exports.hasNonEmptyValue = exports.useXAsync = exports.useXFetch = exports.xFetch = exports.XFetchConfig = exports.ValueRenderer = exports.UseXDevTools = exports.Treeview = exports.XPlusWrapper = exports.SwitchY = exports.Switch = exports.StateView = exports.LabelRenderer = exports.ErrorBoundary = exports.ErrorComponent = exports.Collapsable = exports.setStateX = exports.buildActions = exports.useX = exports.useXOnAction = exports.findDiff = exports.getCallStack = exports.getListenerCount = exports.useXChannel = exports.dispatch = exports.postMessage = exports.getParentX = exports.getX = exports.getParentState = exports.xConfig = exports.yRefs = exports.xRefs = void 0;
-var jsx_runtime_1 = require("react/jsx-runtime");
-var react_1 = require("react");
+const react_1 = __importStar(require("react"));
 require("./App.css");
 exports.xRefs = {};
 exports.yRefs = {};
@@ -82,63 +29,60 @@ exports.xConfig = {
     enableConsoleLogging: false,
     autoDestructureState: false,
 };
-var listeners = {
+const listeners = {
     onStateChange: null,
 };
 function getParentState(CL, Selectors) {
     //
-    var label = CL.name;
-    var item = exports.xRefs[label];
+    let label = CL.name;
+    const item = exports.xRefs[label];
     if (!item) {
         throw Error("Error Occured in getParentState. The requested state is not created by any of the parent components.");
     }
-    return __assign(__assign(__assign({}, item.state), item.actions), { set: item.dispatch, setItem: item.setItem, dispatch: item.dispatch, selectors: item.selectors, triggerEvent: item.triggerEvent, xlog: item.log });
+    return {
+        ...item.state,
+        ...item.actions,
+        set: item.dispatch,
+        setItem: item.setItem,
+        dispatch: item.dispatch,
+        selectors: item.selectors,
+        triggerEvent: item.triggerEvent,
+        xlog: item.log,
+    };
 }
 exports.getParentState = getParentState;
 exports.getX = getParentState;
 exports.getParentX = getParentState;
-var channels = {};
-var postMessage = function (channelName) {
-    var props = [];
-    for (var _i = 1; _i < arguments.length; _i++) {
-        props[_i - 1] = arguments[_i];
-    }
-    var channelCallbacks = channels[channelName] || [];
-    channelCallbacks.forEach(function (cb) {
-        cb.apply(void 0, props);
+const channels = {};
+const postMessage = (channelName, ...props) => {
+    const channelCallbacks = channels[channelName] || [];
+    channelCallbacks.forEach((cb) => {
+        cb(...props);
     });
 };
 exports.postMessage = postMessage;
-var dispatch = function (label, fn) {
-    var _a;
-    var props = [];
-    for (var _i = 2; _i < arguments.length; _i++) {
-        props[_i - 2] = arguments[_i];
-    }
-    (_a = exports.xRefs[label]) === null || _a === void 0 ? void 0 : _a.dispatch.apply(_a, __spreadArray([fn], props, false));
+const dispatch = (label, fn, ...props) => {
+    var _a, _b;
+    (_b = (_a = exports.xRefs[label]) === null || _a === void 0 ? void 0 : _a.dispatch) === null || _b === void 0 ? void 0 : _b.call(_a, fn, ...props);
 };
 exports.dispatch = dispatch;
-var useXChannel = function (channelName, callback) {
+const useXChannel = (channelName, callback) => {
     if (!channels[channelName]) {
         channels[channelName] = [];
     }
-    var post = function () {
-        var props = [];
-        for (var _i = 0; _i < arguments.length; _i++) {
-            props[_i] = arguments[_i];
-        }
-        var channelCallbacks = channels[channelName] || [];
-        channelCallbacks.forEach(function (cb) {
-            cb !== callback && cb.apply(void 0, props);
+    const post = (...props) => {
+        const channelCallbacks = channels[channelName] || [];
+        channelCallbacks.forEach((cb) => {
+            cb !== callback && cb(...props);
         });
     };
-    (0, react_1.useEffect)(function () {
+    (0, react_1.useEffect)(() => {
         if (callback) {
             channels[channelName].push(callback);
         }
-        return function () {
+        return () => {
             if (callback) {
-                var index = channels[channelName].indexOf(callback);
+                const index = channels[channelName].indexOf(callback);
                 if (index !== -1) {
                     channels[channelName].splice(index, 1);
                 }
@@ -148,27 +92,26 @@ var useXChannel = function (channelName, callback) {
     return post;
 };
 exports.useXChannel = useXChannel;
-var getListenerCount = function (ChannelName) {
+const getListenerCount = (ChannelName) => {
     var _a;
     return ((_a = channels[ChannelName]) === null || _a === void 0 ? void 0 : _a.length) || 0;
 };
 exports.getListenerCount = getListenerCount;
-function getCallStack(splitIndex) {
+function getCallStack(splitIndex = 4) {
     var _a, _b, _c, _d, _e, _f, _g, _h;
-    if (splitIndex === void 0) { splitIndex = 4; }
-    var stack = new Error().stack;
-    var stackLines = ((_b = (_a = stack === null || stack === void 0 ? void 0 : stack.split("\n")[splitIndex]) === null || _a === void 0 ? void 0 : _a.trim()) === null || _b === void 0 ? void 0 : _b.split("(")) || [];
-    var functionName = (stackLines === null || stackLines === void 0 ? void 0 : stackLines.length) > 1
+    const stack = new Error().stack;
+    const stackLines = ((_b = (_a = stack === null || stack === void 0 ? void 0 : stack.split("\n")[splitIndex]) === null || _a === void 0 ? void 0 : _a.trim()) === null || _b === void 0 ? void 0 : _b.split("(")) || [];
+    const functionName = (stackLines === null || stackLines === void 0 ? void 0 : stackLines.length) > 1
         ? (_c = stackLines === null || stackLines === void 0 ? void 0 : stackLines[0]) === null || _c === void 0 ? void 0 : _c.split(" ")[1].trim()
         : "Anonymous";
-    var fileNameLineNumber = stackLines === null || stackLines === void 0 ? void 0 : stackLines[(stackLines === null || stackLines === void 0 ? void 0 : stackLines.length) > 1 ? 1 : 0];
-    var fileNames = (_e = (_d = fileNameLineNumber === null || fileNameLineNumber === void 0 ? void 0 : fileNameLineNumber.split("?")) === null || _d === void 0 ? void 0 : _d[0]) === null || _e === void 0 ? void 0 : _e.split("/");
-    var fileName = fileNames === null || fileNames === void 0 ? void 0 : fileNames[(fileNames === null || fileNames === void 0 ? void 0 : fileNames.length) - 1];
-    var lineNumber = (_h = (_g = (_f = fileNameLineNumber === null || fileNameLineNumber === void 0 ? void 0 : fileNameLineNumber.split("?")) === null || _f === void 0 ? void 0 : _f[1]) === null || _g === void 0 ? void 0 : _g.split(":")) === null || _h === void 0 ? void 0 : _h[1];
+    const fileNameLineNumber = stackLines === null || stackLines === void 0 ? void 0 : stackLines[(stackLines === null || stackLines === void 0 ? void 0 : stackLines.length) > 1 ? 1 : 0];
+    const fileNames = (_e = (_d = fileNameLineNumber === null || fileNameLineNumber === void 0 ? void 0 : fileNameLineNumber.split("?")) === null || _d === void 0 ? void 0 : _d[0]) === null || _e === void 0 ? void 0 : _e.split("/");
+    const fileName = fileNames === null || fileNames === void 0 ? void 0 : fileNames[(fileNames === null || fileNames === void 0 ? void 0 : fileNames.length) - 1];
+    const lineNumber = (_h = (_g = (_f = fileNameLineNumber === null || fileNameLineNumber === void 0 ? void 0 : fileNameLineNumber.split("?")) === null || _f === void 0 ? void 0 : _f[1]) === null || _g === void 0 ? void 0 : _g.split(":")) === null || _h === void 0 ? void 0 : _h[1];
     return {
-        functionName: functionName,
-        fileName: fileName,
-        lineNumber: lineNumber,
+        functionName,
+        fileName,
+        lineNumber,
     };
 }
 exports.getCallStack = getCallStack;
@@ -199,39 +142,38 @@ exports.getCallStack = getCallStack;
 //     },
 //   };
 // }
-function findDiff(obj1, obj2, path) {
-    if (path === void 0) { path = ""; }
-    var changes = {};
+function findDiff(obj1, obj2, path = "") {
+    const changes = {};
     if (typeof obj1 === "object" &&
         obj1 !== null &&
         typeof obj2 === "object" &&
         obj2 !== null) {
-        for (var key in obj1) {
-            var newPath = path ? "".concat(path, ".").concat(key) : key;
+        for (const key in obj1) {
+            const newPath = path ? `${path}.${key}` : key;
             if (obj2.hasOwnProperty(key)) {
-                var nestedChanges = findDiff(obj1[key], obj2[key], newPath);
+                const nestedChanges = findDiff(obj1[key], obj2[key], newPath);
                 Object.assign(changes, nestedChanges);
             }
             else {
-                changes["".concat(newPath, " [D]")] = "deleted";
+                changes[`${newPath} [D]`] = "deleted";
             }
         }
-        for (var key in obj2) {
-            var newPath = path ? "".concat(path, ".").concat(key) : key;
+        for (const key in obj2) {
+            const newPath = path ? `${path}.${key}` : key;
             if (!obj1.hasOwnProperty(key)) {
-                changes["".concat(newPath, " [A]")] = obj2[key];
+                changes[`${newPath} [A]`] = obj2[key];
             }
         }
     }
     else if (obj1 !== obj2) {
-        changes["".concat(path, " [M]")] = obj2;
+        changes[`${path} [M]`] = obj2;
     }
     return changes;
 }
 exports.findDiff = findDiff;
-var mountRefsCount = {};
+const mountRefsCount = {};
 function useXOnAction(fnCallback, actions) {
-    (0, exports.useXChannel)("useX", function (type) {
+    (0, exports.useXChannel)("useX", (type) => {
         if (actions.includes(type)) {
             fnCallback();
         }
@@ -239,9 +181,9 @@ function useXOnAction(fnCallback, actions) {
 }
 exports.useXOnAction = useXOnAction;
 function getUnderscoreMethods(obj, name) {
-    var underscoreMethods = {};
-    var methods = getMethodNames(obj);
-    methods.forEach(function (method) {
+    const underscoreMethods = {};
+    const methods = getMethodNames(obj);
+    methods.forEach((method) => {
         if (method.startsWith("_") && typeof obj[method] === "function") {
             underscoreMethods[method] = obj[method].bind(exports.xRefs[name].state);
         }
@@ -249,22 +191,22 @@ function getUnderscoreMethods(obj, name) {
     return underscoreMethods;
 }
 function useX(CL, Selectors) {
-    var _a = (0, react_1.useState)(0), count = _a[0], setCount = _a[1];
-    (0, react_1.useEffect)(function () {
+    const [count, setCount] = (0, react_1.useState)(0);
+    (0, react_1.useEffect)(() => {
         if (count > 0) {
-            setTimeout(function () {
+            setTimeout(() => {
                 (listeners === null || listeners === void 0 ? void 0 : listeners.onStateChange) && listeners.onStateChange();
             }, 200);
         }
     }, [count]);
-    var label = CL.name;
-    var intiate = function () {
+    let label = CL.name;
+    const intiate = () => {
         if (!exports.xRefs[label]) {
-            var state = new CL();
+            let state = new CL();
             state = destructureWithProto(state);
             exports.xRefs[label] = {
-                state: state,
-                label: label,
+                state,
+                label,
                 setLogs: [],
                 refs: {},
                 index: 0,
@@ -277,19 +219,15 @@ function useX(CL, Selectors) {
             exports.xRefs[label].actions = buildActions(label);
         }
     };
-    var setAgain = function () {
+    const setAgain = () => {
         if (!exports.xRefs[label]) {
             intiate();
         }
-        exports.xRefs[label].dispatch = function (fn) {
-            var props = [];
-            for (var _i = 1; _i < arguments.length; _i++) {
-                props[_i - 1] = arguments[_i];
-            }
-            var timeStart = Date.now();
-            var copy = deepClone(exports.xRefs[label].state);
-            var errorOccured = false;
-            var errorMessage = "";
+        exports.xRefs[label].dispatch = (fn, ...props) => {
+            const timeStart = Date.now();
+            const copy = deepClone(exports.xRefs[label].state);
+            let errorOccured = false;
+            let errorMessage = "";
             try {
                 if (typeof fn === "function") {
                     fn.apply(exports.xRefs[label].state, props);
@@ -303,21 +241,21 @@ function useX(CL, Selectors) {
                 errorOccured = true;
                 errorMessage = e === null || e === void 0 ? void 0 : e.message;
             }
-            var _a = getCallStack(), fileName = _a.fileName, functionName = _a.functionName, lineNumber = _a.lineNumber;
-            var fname = fileName.split("/")[fileName.split("/").length - 1];
-            var updateSet = function () {
+            let { fileName, functionName, lineNumber } = getCallStack();
+            let fname = fileName.split("/")[fileName.split("/").length - 1];
+            const updateSet = () => {
                 var _a;
-                var changeList = {};
+                let changeList = {};
                 if (copy) {
                     changeList = findDiff(copy, exports.xRefs[label].state);
                     if (changeList && Object.keys(changeList).length > 0) {
-                        __spreadArray([], Object.keys(changeList), true).forEach(function (key) {
+                        [...Object.keys(changeList)].forEach((key) => {
                             changeList["state." + key] = changeList[key];
                             delete changeList[key];
                         });
                     }
                 }
-                Object.keys(changeList).forEach(function (path) {
+                Object.keys(changeList).forEach((path) => {
                     if (path) {
                         updateNestedObject(exports.xRefs[label].state, path
                             .split(".")
@@ -326,20 +264,20 @@ function useX(CL, Selectors) {
                     }
                 });
                 if (exports.xConfig.enableDebugging) {
-                   
-                    var payload = __spreadArray([], props, true).length > 0 ? props : undefined;
-                    if (__spreadArray([], props, true).length > 0)
-                        payload = buildPayload(fn, __spreadArray([], props, true));
-                    var log = {
+                    debugger;
+                    let payload = [...props].length > 0 ? props : undefined;
+                    if ([...props].length > 0)
+                        payload = buildPayload(fn, [...props]);
+                    const log = {
                         fileName: fname.split("?")[0],
                         functionName: functionName || "Set",
-                        lineNumber: lineNumber,
-                        changeList: changeList,
-                        payload: payload,
+                        lineNumber,
+                        changeList,
+                        payload,
                         index: exports.xRefs[label].index + 1,
                         name: fn.name || "",
-                        errorOccured: errorOccured,
-                        errorMessage: errorMessage,
+                        errorOccured,
+                        errorMessage,
                         duration: Date.now() - timeStart + " ms",
                         at: formatTime(new Date()),
                         time: +new Date(),
@@ -356,30 +294,27 @@ function useX(CL, Selectors) {
             };
             exports.xRefs[label].state.onChange && exports.xRefs[label].state.onChange();
             updateSet();
-            exports.xRefs[label].state = __assign({}, exports.xRefs[label].state);
+            exports.xRefs[label].state = { ...exports.xRefs[label].state };
         };
         exports.xRefs[label].stateChanged = count;
-        exports.xRefs[label].triggerEvent = function (xEventobject) {
+        exports.xRefs[label].triggerEvent = (xEventobject) => {
             var _a;
-            var _b;
-            var state = exports.xRefs[label].state;
-            if ((_b = state.events) === null || _b === void 0 ? void 0 : _b[xEventobject === null || xEventobject === void 0 ? void 0 : xEventobject.name]) {
-                state.events[xEventobject.name] = __assign({}, xEventobject);
-                exports.xRefs[label].eventLogs.unshift((_a = {},
-                    _a[xEventobject.name] = "triggered at " + formatTimeExtended(formatTime(new Date())),
-                    _a));
+            let state = exports.xRefs[label].state;
+            if ((_a = state.events) === null || _a === void 0 ? void 0 : _a[xEventobject === null || xEventobject === void 0 ? void 0 : xEventobject.name]) {
+                state.events[xEventobject.name] = { ...xEventobject };
+                exports.xRefs[label].eventLogs.unshift({
+                    [xEventobject.name]: "triggered at " + formatTimeExtended(formatTime(new Date())),
+                });
                 setCount(count + 1);
             }
             else {
                 throw Error("event is not declared on X Class. refer to the documentation on xEvents!");
             }
         };
-        exports.xRefs[label].set = function (pathOfObjectToUpdate, value, nameOfSetOperation, stackTraceIndex) {
-            if (nameOfSetOperation === void 0) { nameOfSetOperation = ""; }
-            if (stackTraceIndex === void 0) { stackTraceIndex = 4; }
-            var timeStart = Date.now();
-            var errorOccured = false;
-            var errorMessage = "";
+        exports.xRefs[label].set = (pathOfObjectToUpdate, value, nameOfSetOperation = "", stackTraceIndex = 4) => {
+            const timeStart = Date.now();
+            let errorOccured = false;
+            let errorMessage = "";
             try {
                 if (typeof pathOfObjectToUpdate === "string") {
                     setStateX(exports.xRefs[label].state, pathOfObjectToUpdate, value);
@@ -390,45 +325,43 @@ function useX(CL, Selectors) {
                 errorOccured = true;
                 errorMessage = e === null || e === void 0 ? void 0 : e.message;
             }
-            var updateSet = function () {
+            const updateSet = () => {
                 var _a;
-                var _b;
-                var _c = getCallStack(stackTraceIndex), fileName = _c.fileName, functionName = _c.functionName, lineNumber = _c.lineNumber;
-                var fname = fileName.split("/")[fileName.split("/").length - 1];
-                var changeList = {};
-                changeList = (_a = {}, _a[pathOfObjectToUpdate] = value, _a);
-                var log = {
+                let { fileName, functionName, lineNumber } = getCallStack(stackTraceIndex);
+                let fname = fileName.split("/")[fileName.split("/").length - 1];
+                let changeList = {};
+                changeList = { [pathOfObjectToUpdate]: value };
+                const log = {
                     fileName: fname.split("?")[0],
                     functionName: functionName || "set",
-                    lineNumber: lineNumber,
-                    changeList: changeList,
+                    lineNumber,
+                    changeList,
                     payload: value,
                     at: formatTime(new Date()),
                     index: exports.xRefs[label].index + 1,
                     name: nameOfSetOperation || "set",
-                    errorOccured: errorOccured,
-                    errorMessage: errorMessage,
+                    errorOccured,
+                    errorMessage,
                     duration: Date.now() - timeStart + " ms",
                 };
                 exports.xConfig.enableConsoleLogging && console.log("useX - " + log.name, log);
                 exports.xConfig.enableConsoleLogging &&
-                    console.log("useX - updated state", (_b = exports.xRefs[label]) === null || _b === void 0 ? void 0 : _b.state);
+                    console.log("useX - updated state", (_a = exports.xRefs[label]) === null || _a === void 0 ? void 0 : _a.state);
                 exports.xRefs[label].setLogs.unshift(log);
                 exports.xRefs[label].index++;
                 exports.xRefs[label].setLogs.length > 15 && exports.xRefs[label].setLogs.pop();
             };
             exports.xRefs[label].state.onChange && exports.xRefs[label].state.onChange();
             exports.xConfig.enableDebugging && updateSet();
-            exports.xRefs[label].state = __assign({}, exports.xRefs[label].state);
+            exports.xRefs[label].state = { ...exports.xRefs[label].state };
             pathOfObjectToUpdate && setCount(count + 1);
         };
-        exports.xRefs[label].xlog = function (logName, logValue) {
-            var _a;
-            var _b, _c, _d, _e, _f, _g;
+        exports.xRefs[label].xlog = (logName, logValue) => {
+            var _a, _b, _c, _d, _e, _f;
             if (exports.xConfig.enableDebugging) {
-                (_c = (_b = exports.xRefs[label]) === null || _b === void 0 ? void 0 : _b.xlogs) === null || _c === void 0 ? void 0 : _c.unshift((_a = {}, _a[logName] = logValue, _a));
-                if (((_e = (_d = exports.xRefs[label]) === null || _d === void 0 ? void 0 : _d.xlogs) === null || _e === void 0 ? void 0 : _e.length) > 20) {
-                    (_g = (_f = exports.xRefs[label]) === null || _f === void 0 ? void 0 : _f.xlogs) === null || _g === void 0 ? void 0 : _g.pop();
+                (_b = (_a = exports.xRefs[label]) === null || _a === void 0 ? void 0 : _a.xlogs) === null || _b === void 0 ? void 0 : _b.unshift({ [logName]: logValue });
+                if (((_d = (_c = exports.xRefs[label]) === null || _c === void 0 ? void 0 : _c.xlogs) === null || _d === void 0 ? void 0 : _d.length) > 20) {
+                    (_f = (_e = exports.xRefs[label]) === null || _e === void 0 ? void 0 : _e.xlogs) === null || _f === void 0 ? void 0 : _f.pop();
                 }
             }
         };
@@ -436,7 +369,7 @@ function useX(CL, Selectors) {
         // xRefs[label].actionEvents = xEvents(getMethodNames(xRefs[label].actions));
     };
     setAgain();
-    (0, react_1.useEffect)(function () {
+    (0, react_1.useEffect)(() => {
         setAgain();
         if (mountRefsCount[label]) {
             throw Error("Don't intialise useX " +
@@ -449,14 +382,14 @@ function useX(CL, Selectors) {
         else {
             mountRefsCount[label] = 1;
         }
-        return function () {
+        return () => {
             delete exports.xRefs[label];
             delete mountRefsCount[label];
             (listeners === null || listeners === void 0 ? void 0 : listeners.onStateChange) && listeners.onStateChange();
         };
     }, []);
     //
-    return __assign(__assign(__assign({ 
+    return {
         // state: xRefs[label].state,
         // set: xRefs[label].set,
         // name: xRefs[label],
@@ -466,37 +399,41 @@ function useX(CL, Selectors) {
         // plus: xRefs[label].set,
         // refs: xRefs[label].refs,
         // // onPlus: xRefs[label].onPlus,
-        setSilently: function (key, val) {
+        setSilently: (key, val) => {
             exports.xRefs[label].state[key] = val;
-        }, triggerEvent: exports.xRefs[label].triggerEvent, xlog: exports.xRefs[label].xlog, setItem: function (key, newVal) {
+        },
+        triggerEvent: exports.xRefs[label].triggerEvent,
+        xlog: exports.xRefs[label].xlog,
+        setItem: (key, newVal) => {
             exports.xRefs[label].set(key, newVal, "setItem", 5);
-        }, selectors: exports.xRefs[label].selectors, set: exports.xRefs[label].set }, exports.xRefs[label].state), exports.xRefs[label].actions), exports.xRefs[label].getActions);
+        },
+        selectors: exports.xRefs[label].selectors,
+        set: exports.xRefs[label].set,
+        ...exports.xRefs[label].state,
+        ...exports.xRefs[label].actions,
+        ...exports.xRefs[label].getActions,
+    };
 }
 exports.useX = useX;
 function buildActions(label) {
     var _a;
-    var methods = ((_a = exports.xRefs[label]) === null || _a === void 0 ? void 0 : _a.state) ? getMethodNames(exports.xRefs[label].state) : [];
-    var actions = {};
-    methods.forEach(function (item) {
-        actions[item] = function () {
-            var _a;
-            var props = [];
-            for (var _i = 0; _i < arguments.length; _i++) {
-                props[_i] = arguments[_i];
-            }
-            (_a = exports.xRefs[label]).dispatch.apply(_a, __spreadArray([exports.xRefs[label].state[item]], props, false));
+    let methods = ((_a = exports.xRefs[label]) === null || _a === void 0 ? void 0 : _a.state) ? getMethodNames(exports.xRefs[label].state) : [];
+    let actions = {};
+    methods.forEach((item) => {
+        actions[item] = function (...props) {
+            var _a, _b;
+            (_b = (_a = exports.xRefs[label]) === null || _a === void 0 ? void 0 : _a.dispatch) === null || _b === void 0 ? void 0 : _b.call(_a, exports.xRefs[label].state[item], ...props);
         };
     });
     return actions;
 }
 exports.buildActions = buildActions;
 function destructureWithProto(obj) {
-    var result = __assign({}, obj);
-    var prototype = Object.getPrototypeOf(obj);
+    const result = { ...obj };
+    const prototype = Object.getPrototypeOf(obj);
     if (prototype) {
-        var prototypeProps = Object.getOwnPropertyNames(prototype);
-        for (var _i = 0, prototypeProps_1 = prototypeProps; _i < prototypeProps_1.length; _i++) {
-            var prop = prototypeProps_1[_i];
+        const prototypeProps = Object.getOwnPropertyNames(prototype);
+        for (const prop of prototypeProps) {
             if (prop)
                 result[prop] = prototype[prop];
         }
@@ -505,14 +442,15 @@ function destructureWithProto(obj) {
 }
 function updateNestedObject(obj, path) {
     if (path) {
-        var keys = path.split(".");
-        var newObj = obj;
-        var current = newObj;
+        const keys = path.split(".");
+        const newObj = obj;
+        let current = newObj;
         if (keys.length)
-            for (var i = 0; i < keys.length; i++) {
-                var key = keys[i];
+            for (let i = 0; i < keys.length; i++) {
+                const key = keys[i];
                 current[key] = Array.isArray(current[key])
-                    ? __spreadArray([], current[key], true) : __assign({}, current[key]);
+                    ? [...current[key]]
+                    : { ...current[key] };
                 current = current[key];
             }
         return newObj;
@@ -520,13 +458,14 @@ function updateNestedObject(obj, path) {
     return obj;
 }
 function setStateX(obj, path, value) {
-    var keys = path.split(".");
-    var newObj = obj;
-    var current = newObj;
-    for (var i = 0; i < keys.length; i++) {
-        var key = keys[i];
+    const keys = path.split(".");
+    const newObj = obj;
+    let current = newObj;
+    for (let i = 0; i < keys.length; i++) {
+        const key = keys[i];
         current[key] = Array.isArray(current[key])
-            ? __spreadArray([], current[key], true) : __assign({}, current[key]);
+            ? [...current[key]]
+            : { ...current[key] };
         if (i + 1 !== keys.length) {
             current = current[key];
         }
@@ -537,85 +476,93 @@ function setStateX(obj, path, value) {
     return newObj;
 }
 exports.setStateX = setStateX;
-var Collapsable = function (_a) {
-    var children = _a.children, label = _a.label, _b = _a.isUseXState, isUseXState = _b === void 0 ? true : _b;
-    var _c = (0, react_1.useState)(false), open = _c[0], setOpen = _c[1];
-    return ((0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsxs)("div", { style: {
-                    padding: "12px 15px",
-                    borderTop: "1px solid rgb(232 238 231)",
-                    borderLeft: !open ? "4px solid #CCC" : "4px solid rgb(2, 137, 101)",
-                    borderImage: "initial",
-                    background: "rgb(250 250 250)",
-                    cursor: "pointer",
-                    fontWeight: !open ? "normal" : 700,
-                    color: "rgb(92 92 92)",
-                    textAlign: "left",
-                    overflow: "auto",
-                    position: "sticky",
-                    top: 0,
-                    zIndex: 1000002,
-                }, onMouseDown: function () { return setOpen(!open); }, children: [(0, jsx_runtime_1.jsx)("span", { style: {
-                            display: "inline-block",
-                            paddingLeft: "5px",
-                            fontSize: "16px",
-                        }, children: (0, jsx_runtime_1.jsx)("b", { children: label }) }), " ", !open && isUseXState && ((0, jsx_runtime_1.jsx)("b", { style: { float: "right", color: "green", fontSize: "small" }, children: exports.xRefs[label].index > 0 ? exports.xRefs[label].index : "" }))] }, label), open && ((0, jsx_runtime_1.jsx)("div", { style: {
-                    padding: "10px 30px",
-                    background: "rgb(252, 252, 252)",
-                    fontSize: "14px",
-                    paddingBottom: "45px",
-                }, children: children }))] }));
+const Collapsable = ({ children, label, isUseXState = true }) => {
+    const [open, setOpen] = (0, react_1.useState)(false);
+    return (react_1.default.createElement(react_1.default.Fragment, null,
+        react_1.default.createElement("div", { key: label, style: {
+                padding: "12px 15px",
+                borderTop: "1px solid rgb(232 238 231)",
+                borderLeft: !open ? "4px solid #CCC" : "4px solid rgb(2, 137, 101)",
+                borderImage: "initial",
+                background: "rgb(250 250 250)",
+                cursor: "pointer",
+                fontWeight: !open ? "normal" : 700,
+                color: "rgb(92 92 92)",
+                textAlign: "left",
+                overflow: "auto",
+                position: "sticky",
+                top: 0,
+                zIndex: 1000002,
+            }, onMouseDown: () => setOpen(!open) },
+            react_1.default.createElement("span", { style: {
+                    display: "inline-block",
+                    paddingLeft: "5px",
+                    fontSize: "16px",
+                } },
+                react_1.default.createElement("b", null, label)),
+            " ",
+            !open && isUseXState && (react_1.default.createElement("b", { style: { float: "right", color: "green", fontSize: "small" } }, exports.xRefs[label].index > 0 ? exports.xRefs[label].index : ""))),
+        open && (react_1.default.createElement("div", { style: {
+                padding: "10px 30px",
+                background: "rgb(252, 252, 252)",
+                fontSize: "14px",
+                paddingBottom: "45px",
+            } }, children))));
 };
 exports.Collapsable = Collapsable;
-var ErrorComponent = function (_a) {
-    var Error = _a.Error, message = _a.message;
+const ErrorComponent = ({ Error, message }) => {
     console.error(Error);
-    return ((0, jsx_runtime_1.jsxs)("span", { title: (Error === null || Error === void 0 ? void 0 : Error.stack) || "", style: { color: "red" }, children: [message, " check console for details"] }));
+    return (react_1.default.createElement("span", { title: (Error === null || Error === void 0 ? void 0 : Error.stack) || "", style: { color: "red" } },
+        message,
+        " check console for details"));
 };
 exports.ErrorComponent = ErrorComponent;
-var ErrorBoundary = /** @class */ (function (_super) {
-    __extends(ErrorBoundary, _super);
-    function ErrorBoundary(props) {
-        var _this = _super.call(this, props) || this;
-        _this.state = {
+class ErrorBoundary extends react_1.Component {
+    constructor(props) {
+        super(props);
+        this.state = {
             error: null,
             errorMessage: "",
         };
-        return _this;
     }
-    ErrorBoundary.prototype.componentDidCatch = function (error) {
+    componentDidCatch(error) {
         this.setState({
-            error: error,
+            error,
             errorMessage: error.message,
         });
-    };
-    ErrorBoundary.prototype.render = function () {
-        var _a = this.state, error = _a.error, errorMessage = _a.errorMessage;
-        var Error = this.props.Error;
+    }
+    render() {
+        const { error, errorMessage } = this.state;
+        const { Error } = this.props;
         if (error) {
-            return (0, jsx_runtime_1.jsx)(Error, { error: error, message: errorMessage });
+            return react_1.default.createElement(Error, { error: error, message: errorMessage });
         }
-        return this.props && this.props.children ? ((0, jsx_runtime_1.jsx)(jsx_runtime_1.Fragment, { children: this.props.children })) : ((0, jsx_runtime_1.jsx)(jsx_runtime_1.Fragment, { children: "Error" }));
-    };
-    return ErrorBoundary;
-}(react_1.Component));
+        return this.props && this.props.children ? (react_1.default.createElement(react_1.default.Fragment, null, this.props.children)) : (react_1.default.createElement(react_1.default.Fragment, null, "Error"));
+    }
+}
 exports.ErrorBoundary = ErrorBoundary;
-var LabelRenderer = function (_a) {
-    var label = _a.label;
-    return ((0, jsx_runtime_1.jsx)("span", { children: label.endsWith("[M]") ? ((0, jsx_runtime_1.jsxs)("span", { title: "Modified", style: { color: "#bc7a00" }, children: [label.substr(0, label.length - 3), " "] })) : label.endsWith("[A]") ? ((0, jsx_runtime_1.jsxs)("span", { title: "Added", style: { color: "green" }, children: [label.substr(0, label.length - 3), " "] })) : label.endsWith("[D]") ? ((0, jsx_runtime_1.jsxs)("span", { title: "Deleted", style: { color: "#df0000" }, children: [label.substr(0, label.length - 3), " "] })) : ((0, jsx_runtime_1.jsx)("span", { children: label })) }));
+const LabelRenderer = ({ label }) => {
+    return (react_1.default.createElement("span", null, label.endsWith("[M]") ? (react_1.default.createElement("span", { title: "Modified", style: { color: "#bc7a00" } },
+        label.substr(0, label.length - 3),
+        " ")) : label.endsWith("[A]") ? (react_1.default.createElement("span", { title: "Added", style: { color: "green" } },
+        label.substr(0, label.length - 3),
+        " ")) : label.endsWith("[D]") ? (react_1.default.createElement("span", { title: "Deleted", style: { color: "#df0000" } },
+        label.substr(0, label.length - 3),
+        " ")) : (react_1.default.createElement("span", null, label))));
 };
 exports.LabelRenderer = LabelRenderer;
-var StateView = function (_a) {
-    var state = _a.state, _b = _a.boldFont, boldFont = _b === void 0 ? true : _b, _c = _a.autoOpenFirstLevel, autoOpenFirstLevel = _c === void 0 ? false : _c;
-    return ((0, jsx_runtime_1.jsx)(ErrorBoundary, { Error: exports.ErrorComponent, children: (0, jsx_runtime_1.jsx)("div", { style: { marginLeft: "-30px" }, children: (0, jsx_runtime_1.jsx)(exports.Treeview, { autoOpenFirstLevel: autoOpenFirstLevel, state: state, boldFont: boldFont }) }) }));
+const StateView = ({ state, boldFont = true, autoOpenFirstLevel = false, }) => {
+    return (react_1.default.createElement(ErrorBoundary, { Error: exports.ErrorComponent },
+        react_1.default.createElement("div", { style: { marginLeft: "-30px" } },
+            react_1.default.createElement(exports.Treeview, { autoOpenFirstLevel: autoOpenFirstLevel, state: state, boldFont: boldFont }))));
 };
 exports.StateView = StateView;
-var Switch = function (_a) {
-    var _b, _c, _d, _e, _f;
-    var State = _a.State;
-    var _g = (0, react_1.useState)(0), selectedTab = _g[0], setSelectedTab = _g[1];
-    var tabs = ["State", "Dispatch Logs", "Events", "xLogs"];
-    var _h = (0, react_1.useState)(0), count = _h[0], setCount = _h[1];
-    var spanStyle = function (isSelected) {
+const Switch = ({ State }) => {
+    var _a, _b, _c, _d, _e;
+    const [selectedTab, setSelectedTab] = (0, react_1.useState)(0);
+    const tabs = ["State", "Dispatch Logs", "Events", "xLogs"];
+    const [count, setCount] = (0, react_1.useState)(0);
+    const spanStyle = (isSelected) => {
         return {
             border: " 1px solid #DDD",
             color: isSelected ? "white" : "#444",
@@ -630,92 +577,142 @@ var Switch = function (_a) {
             cursor: "pointer",
         };
     };
-    return ((0, jsx_runtime_1.jsxs)("div", { style: { textAlign: "left" }, children: [(0, jsx_runtime_1.jsx)("div", { style: {
-                    paddingBottom: "5px",
-                    width: "100%",
-                    margin: "0 auto",
-                    marginBottom: "10px",
-                    textAlign: "left",
-                }, children: tabs.map(function (item, i) { return ((0, jsx_runtime_1.jsxs)("span", { onMouseDown: function () { return setSelectedTab(i); }, 
-                    //@ts-ignore
-                    style: spanStyle(selectedTab === i), children: [item, " ", i === 1 && (0, jsx_runtime_1.jsx)(exports.ValueRenderer, { text: State.index })] }, i)); }) }), (0, jsx_runtime_1.jsx)("div", { style: { display: selectedTab === 0 ? "block" : "none" }, children: (0, jsx_runtime_1.jsx)(exports.StateView, { state: State.state }) }), (0, jsx_runtime_1.jsxs)("div", { style: { display: selectedTab === 1 ? "block" : "none" }, children: [State.setLogs.length > 0 && ((0, jsx_runtime_1.jsx)("div", { style: { textAlign: "right" }, children: (0, jsx_runtime_1.jsx)("span", { style: { textDecoration: "underline", cursor: "pointer" }, onClick: function () {
-                                State.setLogs = [];
-                                State.index = 0;
-                                setCount(count + 1);
-                            }, children: (0, jsx_runtime_1.jsx)("i", { children: "Clear Logs" }) }) })), (_b = State.setLogs) === null || _b === void 0 ? void 0 : _b.map(function (log, index) {
-                        var _a;
-                        var lastone = State.setLogs[index - 1];
-                        var timeDurationSinceLast = lastone ? lastone.time - log.time : 0;
-                        var groupLog = false;
-                        if (lastone &&
-                            timeDurationSinceLast < 2000 &&
-                            lastone.functionName === log.functionName) {
-                            groupLog = true;
-                        }
-                        return ((0, jsx_runtime_1.jsxs)("div", { style: {
-                                // background: Timer(log.at) === "Just now" ? "#EEE" : "none",
-                                borderTop: timeDurationSinceLast < 2000 || index == 0
-                                    ? "none"
-                                    : "1px solid #CCC",
-                                marginBottom: "5px",
-                                marginTop: groupLog ? "-10px" : "0px",
-                                paddingBottom: "5px",
-                                position: "relative",
-                            }, children: [!groupLog && ((0, jsx_runtime_1.jsxs)("div", { style: { textAlign: "center", marginTop: "10px" }, children: [(0, jsx_runtime_1.jsx)("span", { style: {
-                                                // backgroundColor: "#EEE",
-                                                padding: "2px 5px",
-                                                borderRadius: "5px",
-                                                fontWeight: "bold",
-                                                textAlign: "left",
-                                                fontSize: "16px",
-                                                // background: "#EFEFEF",
-                                            } }), " ", (0, jsx_runtime_1.jsx)("span", { style: { color: "#777" } }), (0, jsx_runtime_1.jsx)("span", { style: {}, children: (0, jsx_runtime_1.jsx)(TimeRenderer, { time: log.at }) })] })), (0, jsx_runtime_1.jsxs)("div", { style: {
-                                        display: "inline-block",
-                                        position: "relative",
-                                        verticalAlign: "top",
-                                        width: "330px",
-                                    }, children: [(0, jsx_runtime_1.jsx)(exports.StateView, { autoOpenFirstLevel: false, state: (_a = {},
-                                                _a[log.name] = {
-                                                    changes: log.changeList,
-                                                    payload: log.payload,
-                                                    "Called By": log.functionName,
-                                                    from: log.fileName,
-                                                    "triggered at": formatTimeExtended(log.at),
-                                                },
-                                                _a) || {} }), " ", (0, jsx_runtime_1.jsxs)("div", { style: { position: "absolute", top: "6px", right: "50px" }, children: ["~ ", log.duration] }), (0, jsx_runtime_1.jsx)("div", { style: {
-                                                position: "absolute",
-                                                textAlign: "center",
-                                                marginTop: "10px",
-                                                right: "5px",
-                                                top: "-3px",
-                                            }, children: log.index }), (0, jsx_runtime_1.jsx)("div", { title: log.errorOccured
-                                                ? "check console for error deails"
-                                                : "Success", style: {
-                                                position: "absolute",
-                                                textAlign: "center",
-                                                marginTop: "10px",
-                                                right: "30px",
-                                                top: "3px",
-                                                borderRadius: "30px",
-                                                width: "10px",
-                                                height: "10px",
-                                                background: log.errorOccured ? "red" : "green",
-                                            } })] })] }, " set " + index + log.name));
-                    })] }), (0, jsx_runtime_1.jsx)("div", { style: { marginTop: "10px" } }), (0, jsx_runtime_1.jsxs)("div", { style: { display: selectedTab === 2 ? "block" : "none" }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { fontSize: "16px", fontWeight: "bold" }, children: ["Registered Events (", ((_c = State.state) === null || _c === void 0 ? void 0 : _c.events) ? Object.keys((_d = State.state) === null || _d === void 0 ? void 0 : _d.events).length : 0, ")", " ", ":"] }), (0, jsx_runtime_1.jsx)("div", { style: { paddingLeft: "10px", marginBottom: "10px" }, children: ((_e = State.state) === null || _e === void 0 ? void 0 : _e.events) &&
-                            Object.keys((_f = State.state) === null || _f === void 0 ? void 0 : _f.events).map(function (item) { return ((0, jsx_runtime_1.jsx)("div", { children: (0, jsx_runtime_1.jsx)("b", { children: item }) })); }) }), (0, jsx_runtime_1.jsxs)("div", { style: { fontSize: "16px", fontWeight: "bold" }, children: ["Logs (", State.eventLogs.length.toString(), "):"] }), State.eventLogs.map(function (item, i) { return ((0, jsx_runtime_1.jsxs)("div", { style: { paddingLeft: "10px" }, children: [(0, jsx_runtime_1.jsxs)("span", { children: [State.eventLogs.length - i, " "] }), (0, jsx_runtime_1.jsxs)("span", { style: { display: "inline-block" }, children: [" ", (0, jsx_runtime_1.jsx)(exports.StateView, { state: item, autoOpenFirstLevel: true })] })] })); })] }), (0, jsx_runtime_1.jsxs)("div", { style: { display: selectedTab === 3 ? "block" : "none" }, children: [State.xlogs.length > 0 && ((0, jsx_runtime_1.jsx)("div", { style: { textAlign: "right" }, children: (0, jsx_runtime_1.jsx)("span", { style: { textDecoration: "underline", cursor: "pointer" }, onClick: function () {
-                                State.xlogs = [];
-                                setCount(count + 1);
-                            }, children: (0, jsx_runtime_1.jsx)("i", { children: "Clear Logs" }) }) })), " ", (State === null || State === void 0 ? void 0 : State.xlogs) &&
-                        (State === null || State === void 0 ? void 0 : State.xlogs.map(function (log, i) { return ((0, jsx_runtime_1.jsx)("div", { style: { borderBottom: "1px solid #EEE" }, children: (0, jsx_runtime_1.jsx)(exports.StateView, { state: log }) }, State.xlogs.length - i)); }))] })] }));
+    return (react_1.default.createElement("div", { style: { textAlign: "left" } },
+        react_1.default.createElement("div", { style: {
+                paddingBottom: "5px",
+                width: "100%",
+                margin: "0 auto",
+                marginBottom: "10px",
+                textAlign: "left",
+            } }, tabs.map((item, i) => (react_1.default.createElement("span", { key: i, onMouseDown: () => setSelectedTab(i), 
+            //@ts-ignore
+            style: spanStyle(selectedTab === i) },
+            item,
+            " ",
+            i === 1 && react_1.default.createElement(exports.ValueRenderer, { text: State.index }))))),
+        react_1.default.createElement("div", { style: { display: selectedTab === 0 ? "block" : "none" } },
+            react_1.default.createElement(exports.StateView, { state: State.state })),
+        react_1.default.createElement("div", { style: { display: selectedTab === 1 ? "block" : "none" } },
+            State.setLogs.length > 0 && (react_1.default.createElement("div", { style: { textAlign: "right" } },
+                react_1.default.createElement("span", { style: { textDecoration: "underline", cursor: "pointer" }, onClick: () => {
+                        State.setLogs = [];
+                        State.index = 0;
+                        setCount(count + 1);
+                    } },
+                    react_1.default.createElement("i", null, "Clear Logs")))), (_a = State.setLogs) === null || _a === void 0 ? void 0 :
+            _a.map((log, index) => {
+                let lastone = State.setLogs[index - 1];
+                let timeDurationSinceLast = lastone ? lastone.time - log.time : 0;
+                let groupLog = false;
+                if (lastone &&
+                    timeDurationSinceLast < 2000 &&
+                    lastone.functionName === log.functionName) {
+                    groupLog = true;
+                }
+                return (react_1.default.createElement("div", { key: " set " + index + log.name, style: {
+                        // background: Timer(log.at) === "Just now" ? "#EEE" : "none",
+                        borderTop: timeDurationSinceLast < 2000 || index == 0
+                            ? "none"
+                            : "1px solid #CCC",
+                        marginBottom: "5px",
+                        marginTop: groupLog ? "-10px" : "0px",
+                        paddingBottom: "5px",
+                        position: "relative",
+                    } },
+                    !groupLog && (react_1.default.createElement("div", { style: { textAlign: "center", marginTop: "10px" } },
+                        react_1.default.createElement("span", { style: {
+                                // backgroundColor: "#EEE",
+                                padding: "2px 5px",
+                                borderRadius: "5px",
+                                fontWeight: "bold",
+                                textAlign: "left",
+                                fontSize: "16px",
+                                // background: "#EFEFEF",
+                            } }),
+                        " ",
+                        react_1.default.createElement("span", { style: { color: "#777" } }),
+                        react_1.default.createElement("span", { style: {} },
+                            react_1.default.createElement(TimeRenderer, { time: log.at })))),
+                    react_1.default.createElement("div", { style: {
+                            display: "inline-block",
+                            position: "relative",
+                            verticalAlign: "top",
+                            width: "330px",
+                        } },
+                        react_1.default.createElement(exports.StateView, { autoOpenFirstLevel: false, state: {
+                                [log.name]: {
+                                    changes: log.changeList,
+                                    payload: log.payload,
+                                    "Called By": log.functionName,
+                                    from: log.fileName,
+                                    "triggered at": formatTimeExtended(log.at),
+                                },
+                            } || {} }),
+                        " ",
+                        react_1.default.createElement("div", { style: { position: "absolute", top: "6px", right: "50px" } },
+                            "~ ",
+                            log.duration),
+                        react_1.default.createElement("div", { style: {
+                                position: "absolute",
+                                textAlign: "center",
+                                marginTop: "10px",
+                                right: "5px",
+                                top: "-3px",
+                            } }, log.index),
+                        react_1.default.createElement("div", { title: log.errorOccured
+                                ? "check console for error deails"
+                                : "Success", style: {
+                                position: "absolute",
+                                textAlign: "center",
+                                marginTop: "10px",
+                                right: "30px",
+                                top: "3px",
+                                borderRadius: "30px",
+                                width: "10px",
+                                height: "10px",
+                                background: log.errorOccured ? "red" : "green",
+                            } }))));
+            })),
+        react_1.default.createElement("div", { style: { marginTop: "10px" } }),
+        react_1.default.createElement("div", { style: { display: selectedTab === 2 ? "block" : "none" } },
+            react_1.default.createElement("div", { style: { fontSize: "16px", fontWeight: "bold" } },
+                "Registered Events (",
+                ((_b = State.state) === null || _b === void 0 ? void 0 : _b.events) ? Object.keys((_c = State.state) === null || _c === void 0 ? void 0 : _c.events).length : 0,
+                ")",
+                " ",
+                ":"),
+            react_1.default.createElement("div", { style: { paddingLeft: "10px", marginBottom: "10px" } }, ((_d = State.state) === null || _d === void 0 ? void 0 : _d.events) &&
+                Object.keys((_e = State.state) === null || _e === void 0 ? void 0 : _e.events).map((item) => (react_1.default.createElement("div", null,
+                    react_1.default.createElement("b", null, item))))),
+            react_1.default.createElement("div", { style: { fontSize: "16px", fontWeight: "bold" } },
+                "Logs (",
+                State.eventLogs.length.toString(),
+                "):"),
+            State.eventLogs.map((item, i) => (react_1.default.createElement("div", { style: { paddingLeft: "10px" } },
+                react_1.default.createElement("span", null,
+                    State.eventLogs.length - i,
+                    " "),
+                react_1.default.createElement("span", { style: { display: "inline-block" } },
+                    " ",
+                    react_1.default.createElement(exports.StateView, { state: item, autoOpenFirstLevel: true })))))),
+        react_1.default.createElement("div", { style: { display: selectedTab === 3 ? "block" : "none" } },
+            State.xlogs.length > 0 && (react_1.default.createElement("div", { style: { textAlign: "right" } },
+                react_1.default.createElement("span", { style: { textDecoration: "underline", cursor: "pointer" }, onClick: () => {
+                        State.xlogs = [];
+                        setCount(count + 1);
+                    } },
+                    react_1.default.createElement("i", null, "Clear Logs")))),
+            " ",
+            (State === null || State === void 0 ? void 0 : State.xlogs) &&
+                (State === null || State === void 0 ? void 0 : State.xlogs.map((log, i) => (react_1.default.createElement("div", { key: State.xlogs.length - i, style: { borderBottom: "1px solid #EEE" } },
+                    react_1.default.createElement(exports.StateView, { state: log }))))))));
 };
 exports.Switch = Switch;
-var SwitchY = function (_a) {
-    var State = _a.State;
-    
-    var _b = (0, react_1.useState)(0), selectedTab = _b[0], setSelectedTab = _b[1];
-    var tabs = ["data", "errors", "globalError", "logs"];
-    var _c = (0, react_1.useState)(0), count = _c[0], setCount = _c[1];
-    var spanStyle = function (isSelected) {
+const SwitchY = ({ State }) => {
+    const [selectedTab, setSelectedTab] = (0, react_1.useState)(0);
+    const tabs = ["data", "errors", "globalError", "logs"];
+    const [count, setCount] = (0, react_1.useState)(0);
+    const spanStyle = (isSelected) => {
         return {
             border: " 1px solid #DDD",
             color: isSelected ? "white" : "#444",
@@ -730,48 +727,68 @@ var SwitchY = function (_a) {
             cursor: "pointer",
         };
     };
-    return ((0, jsx_runtime_1.jsxs)("div", { style: { textAlign: "left" }, children: [(0, jsx_runtime_1.jsx)("div", { style: {
-                    paddingBottom: "5px",
-                    width: "100%",
-                    margin: "0 auto",
-                    marginBottom: "10px",
-                    textAlign: "left",
-                }, children: tabs.map(function (item, i) { return ((0, jsx_runtime_1.jsx)("span", { onMouseDown: function () { return setSelectedTab(i); }, 
-                    //@ts-ignore
-                    style: spanStyle(selectedTab === i), children: item }, i)); }) }), (0, jsx_runtime_1.jsx)("div", { style: { display: selectedTab === 0 ? "block" : "none" }, children: (0, jsx_runtime_1.jsx)(exports.StateView, { state: State.data }) }), (0, jsx_runtime_1.jsx)("div", { style: { display: selectedTab === 1 ? "block" : "none" }, children: (0, jsx_runtime_1.jsx)(exports.StateView, { state: State.errors }) }), (0, jsx_runtime_1.jsx)("div", { style: { display: selectedTab === 2 ? "block" : "none" }, children: (0, jsx_runtime_1.jsx)("div", { children: State.globalError }) }), (0, jsx_runtime_1.jsxs)("div", { style: { display: selectedTab === 3 ? "block" : "none" }, children: [State.logs.length > 0 && ((0, jsx_runtime_1.jsx)("div", { style: { textAlign: "right" }, children: (0, jsx_runtime_1.jsx)("span", { style: { textDecoration: "underline", cursor: "pointer" }, onClick: function () {
-                                State.logs = [];
-                                // State.index = 0;
-                                setCount(count + 1);
-                            }, children: (0, jsx_runtime_1.jsx)("i", { children: "Clear Logs" }) }) })), State.logs.map(function (log, index) { return ((0, jsx_runtime_1.jsxs)("div", { style: { borderBottom: "1px solid #EEE" }, children: [" ", (0, jsx_runtime_1.jsx)(exports.StateView, { state: log })] }, index)); })] })] }));
+    return (react_1.default.createElement("div", { style: { textAlign: "left" } },
+        react_1.default.createElement("div", { style: {
+                paddingBottom: "5px",
+                width: "100%",
+                margin: "0 auto",
+                marginBottom: "10px",
+                textAlign: "left",
+            } }, tabs.map((item, i) => (react_1.default.createElement("span", { key: i, onMouseDown: () => setSelectedTab(i), 
+            //@ts-ignore
+            style: spanStyle(selectedTab === i) }, item)))),
+        react_1.default.createElement("div", { style: { display: selectedTab === 0 ? "block" : "none" } },
+            react_1.default.createElement(exports.StateView, { state: State.data })),
+        react_1.default.createElement("div", { style: { display: selectedTab === 1 ? "block" : "none" } },
+            react_1.default.createElement(exports.StateView, { state: State.errors })),
+        react_1.default.createElement("div", { style: { display: selectedTab === 2 ? "block" : "none" } },
+            react_1.default.createElement("div", null, State.globalError)),
+        react_1.default.createElement("div", { style: { display: selectedTab === 3 ? "block" : "none" } },
+            State.logs.length > 0 && (react_1.default.createElement("div", { style: { textAlign: "right" } },
+                react_1.default.createElement("span", { style: { textDecoration: "underline", cursor: "pointer" }, onClick: () => {
+                        State.logs = [];
+                        // State.index = 0;
+                        setCount(count + 1);
+                    } },
+                    react_1.default.createElement("i", null, "Clear Logs")))),
+            State.logs.map((log, index) => (react_1.default.createElement("div", { key: index, style: { borderBottom: "1px solid #EEE" } },
+                " ",
+                react_1.default.createElement(exports.StateView, { state: log })))))));
 };
 exports.SwitchY = SwitchY;
 function formatTime(date) {
-    var hours = String(date.getHours()).padStart(2, "0");
-    var minutes = String(date.getMinutes()).padStart(2, "0");
-    var seconds = String(date.getSeconds()).padStart(2, "0");
-    var milliseconds = String(date.getMilliseconds()).padStart(3, "0");
-    return "".concat(hours, ":").concat(minutes, ":").concat(seconds, ":").concat(milliseconds);
+    const hours = String(date.getHours()).padStart(2, "0");
+    const minutes = String(date.getMinutes()).padStart(2, "0");
+    const seconds = String(date.getSeconds()).padStart(2, "0");
+    const milliseconds = String(date.getMilliseconds()).padStart(3, "0");
+    return `${hours}:${minutes}:${seconds}:${milliseconds}`;
 }
 function XPlusWrapper(props) {
-    var _a = props.enableDevTools, enableDevTools = _a === void 0 ? true : _a, _b = props.keepOpen, keepOpen = _b === void 0 ? false : _b;
-    return ((0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsx)(ErrorBoundary, { Error: exports.ErrorComponent, children: (0, jsx_runtime_1.jsxs)("div", { style: { paddingRight: keepOpen ? "400px" : "0px" }, children: [" ", props.children && props.children] }) }), enableDevTools && ((0, jsx_runtime_1.jsx)(ErrorBoundary, { Error: exports.ErrorComponent, children: (0, jsx_runtime_1.jsx)(exports.UseXDevTools, __assign({}, props)) }))] }));
+    const { enableDevTools = true, keepOpen = false } = props;
+    return (react_1.default.createElement(react_1.default.Fragment, null,
+        react_1.default.createElement(ErrorBoundary, { Error: exports.ErrorComponent },
+            react_1.default.createElement("div", { style: { paddingRight: keepOpen ? "400px" : "0px" } },
+                " ",
+                props.children && props.children)),
+        enableDevTools && (react_1.default.createElement(ErrorBoundary, { Error: exports.ErrorComponent },
+            react_1.default.createElement(exports.UseXDevTools, { ...props })))));
 }
 exports.XPlusWrapper = XPlusWrapper;
-var Treeview = function (_a) {
-    var state = _a.state, _b = _a.autoOpenFirstLevel, autoOpenFirstLevel = _b === void 0 ? false : _b;
-    var _c = (0, react_1.useState)([]), openList = _c[0], setOpen = _c[1];
-    (0, react_1.useEffect)(function () {
+const Treeview = ({ state, autoOpenFirstLevel = false }) => {
+    const [openList, setOpen] = (0, react_1.useState)([]);
+    (0, react_1.useEffect)(() => {
         setOpen(autoOpenFirstLevel && typeof state === "object" ? Object.keys(state) : []);
     }, []);
-    var toggleOpen = function (key) {
+    const toggleOpen = (key) => {
         if (openList.includes(key)) {
-            setOpen(openList.filter(function (item) { return item !== key; }));
+            setOpen(openList.filter((item) => item !== key));
         }
         else {
-            setOpen(__spreadArray(__spreadArray([], openList, true), [key], false));
+            setOpen([...openList, key]);
         }
     };
-    return ((0, jsx_runtime_1.jsx)(ErrorBoundary, { Error: exports.ErrorComponent, children: (0, jsx_runtime_1.jsxs)("div", { style: {
+    return (react_1.default.createElement(ErrorBoundary, { Error: exports.ErrorComponent },
+        react_1.default.createElement("div", { style: {
                 paddingLeft: "25px",
                 textAlign: "left",
                 paddingBottom: "2px",
@@ -779,36 +796,59 @@ var Treeview = function (_a) {
                 height: "auto",
                 transition: "height 0.3s ease",
                 color: "rgb(92 92 92)",
-            }, children: [" ", Object.keys(state).length === 0 && ((0, jsx_runtime_1.jsxs)("i", { style: { color: "#999" }, children: [Array.isArray(state) ? "Array " : "Object ", " is Empty"] })), Object.keys(state)
-                    .filter(function (key) { return typeof state[key] !== "function"; })
-                    .map(function (item, i) {
-                    return typeof state[item] === "object" && state[item] !== null ? ((0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsxs)("div", { className: "x-devtools-treview-header", style: {
-                                    cursor: "pointer",
-                                    marginTop: "003px",
-                                    paddingBottom: "5px",
-                                    paddingLeft: "4px",
-                                }, onMouseDown: function () { return toggleOpen(item); }, children: [" ", (0, jsx_runtime_1.jsxs)("b", { children: [(0, jsx_runtime_1.jsx)("span", { style: { display: "inline-block", paddingTop: "5px" }, children: (0, jsx_runtime_1.jsx)("svg", { xmlns: "http://www.w3.org/2000/svg", height: "13", viewBox: "0 -960 960 960", width: "24", style: {
-                                                        transform: !openList.includes(item)
-                                                            ? "rotate(-32deg)"
-                                                            : "rotate(60deg)",
-                                                        transition: "transform ease 0.2s",
-                                                        marginRight: "0px",
-                                                        fill: "#444",
-                                                    }, children: (0, jsx_runtime_1.jsx)("path", { d: "m80-160 400-640 400 640H80Z" }) }) }), (0, jsx_runtime_1.jsx)(exports.LabelRenderer, { label: item }), " "] }), ":", " ", Array.isArray(state[item]) ? ((0, jsx_runtime_1.jsx)("b", { children: (0, jsx_runtime_1.jsx)("i", { title: "Array", style: { color: "#555", fontSize: "12px" }, children: state[item].length > 0
-                                                ? buildObjectOrArrayPreview(state[item])
-                                                : " []" }) })) : ((0, jsx_runtime_1.jsx)("b", { children: (0, jsx_runtime_1.jsx)("i", { title: "Object", style: { color: "#555", fontSize: "12px" }, children: Object.keys(state[item]).length > 0
-                                                ? buildObjectOrArrayPreview(state[item])
-                                                : " {}" }) }))] }), openList.includes(item) &&
-                                state[item] &&
-                                typeof state[item] === "object" && ((0, jsx_runtime_1.jsx)(exports.Treeview, { state: state[item] }))] }, i)) : ((0, jsx_runtime_1.jsxs)("div", { style: { marginTop: "3px", width: "auto" }, children: [(0, jsx_runtime_1.jsxs)("b", { style: { marginLeft: "10px" }, children: [(0, jsx_runtime_1.jsx)(exports.LabelRenderer, { label: item }), " "] }), ": ", (0, jsx_runtime_1.jsx)(exports.ValueRenderer, { text: state[item] })] }));
-                })] }) }));
+            } },
+            " ",
+            Object.keys(state).length === 0 && (react_1.default.createElement("i", { style: { color: "#999" } },
+                Array.isArray(state) ? "Array " : "Object ",
+                " is Empty")),
+            Object.keys(state)
+                .filter((key) => typeof state[key] !== "function")
+                .map((item, i) => {
+                return typeof state[item] === "object" && state[item] !== null ? (react_1.default.createElement("div", { key: i },
+                    react_1.default.createElement("div", { className: "x-devtools-treview-header", style: {
+                            cursor: "pointer",
+                            marginTop: "003px",
+                            paddingBottom: "5px",
+                            paddingLeft: "4px",
+                        }, onMouseDown: () => toggleOpen(item) },
+                        " ",
+                        react_1.default.createElement("b", null,
+                            react_1.default.createElement("span", { style: { display: "inline-block", paddingTop: "5px" } },
+                                react_1.default.createElement("svg", { xmlns: "http://www.w3.org/2000/svg", height: "13", viewBox: "0 -960 960 960", width: "24", style: {
+                                        transform: !openList.includes(item)
+                                            ? "rotate(-32deg)"
+                                            : "rotate(60deg)",
+                                        transition: "transform ease 0.2s",
+                                        marginRight: "0px",
+                                        fill: "#444",
+                                    } },
+                                    react_1.default.createElement("path", { d: "m80-160 400-640 400 640H80Z" }))),
+                            react_1.default.createElement(exports.LabelRenderer, { label: item }),
+                            " "),
+                        ":",
+                        " ",
+                        Array.isArray(state[item]) ? (react_1.default.createElement("b", null,
+                            react_1.default.createElement("i", { title: "Array", style: { color: "#555", fontSize: "12px" } }, state[item].length > 0
+                                ? buildObjectOrArrayPreview(state[item])
+                                : " []"))) : (react_1.default.createElement("b", null,
+                            react_1.default.createElement("i", { title: "Object", style: { color: "#555", fontSize: "12px" } }, Object.keys(state[item]).length > 0
+                                ? buildObjectOrArrayPreview(state[item])
+                                : " {}")))),
+                    openList.includes(item) &&
+                        state[item] &&
+                        typeof state[item] === "object" && (react_1.default.createElement(exports.Treeview, { state: state[item] })))) : (react_1.default.createElement("div", { style: { marginTop: "3px", width: "auto" } },
+                    react_1.default.createElement("b", { style: { marginLeft: "10px" } },
+                        react_1.default.createElement(exports.LabelRenderer, { label: item }),
+                        " "),
+                    ": ",
+                    react_1.default.createElement(exports.ValueRenderer, { text: state[item] })));
+            }))));
 };
 exports.Treeview = Treeview;
-var UseXDevTools = function (_a) {
-    var _b = _a.XIconPosition, XIconPosition = _b === void 0 ? { bottom: "50px", right: "50px" } : _b, _c = _a.enableConsoleLogging, enableConsoleLogging = _c === void 0 ? false : _c, _d = _a.keepOpen, keepOpen = _d === void 0 ? false : _d, _e = _a.hideXPlusIcon, hideXPlusIcon = _e === void 0 ? false : _e, _f = _a.disableToggleESCKey, disableToggleESCKey = _f === void 0 ? false : _f;
-    var _g = (0, react_1.useState)(keepOpen || false), showTools = _g[0], setShowTools = _g[1];
-    var _h = (0, react_1.useState)(0), count = _h[0], setCount = _h[1];
-    (0, react_1.useEffect)(function () {
+const UseXDevTools = ({ XIconPosition = { bottom: "50px", right: "50px" }, enableConsoleLogging = false, keepOpen = false, hideXPlusIcon = false, disableToggleESCKey = false, }) => {
+    const [showTools, setShowTools] = (0, react_1.useState)(keepOpen || false);
+    const [count, setCount] = (0, react_1.useState)(0);
+    (0, react_1.useEffect)(() => {
         function handleKeyPress(event) {
             if (event.key === "Escape") {
                 setShowTools(keepOpen || !showTools);
@@ -816,85 +856,115 @@ var UseXDevTools = function (_a) {
         }
         if (!disableToggleESCKey) {
             window.addEventListener("keydown", handleKeyPress);
-            return function () {
+            return () => {
                 window.removeEventListener("keydown", handleKeyPress);
             };
         }
     }, [showTools, setShowTools]);
-    (0, react_1.useEffect)(function () {
-        listeners.onStateChange = function () {
-            setTimeout(function () { return setCount(count + 1); }, 50);
+    (0, react_1.useEffect)(() => {
+        listeners.onStateChange = () => {
+            setTimeout(() => setCount(count + 1), 50);
         };
-        return function () {
+        return () => {
             listeners.onStateChange = null;
         };
     }, [setCount, count]);
     exports.xConfig.enableDebugging = true;
     exports.xConfig.enableConsoleLogging = enableConsoleLogging;
-    return ((0, jsx_runtime_1.jsx)(ErrorBoundary, { Error: exports.ErrorComponent, children: (0, jsx_runtime_1.jsxs)("div", { id: "xplus-devtools-container", children: [" ", (0, jsx_runtime_1.jsxs)("div", { id: "usex-devtools", style: {
-                        zIndex: 1000000000,
-                        height: "100%",
-                        width: "420px",
-                        maxWidth: "100%",
-                        position: "fixed",
-                        // background: "rgb(250,250,250)",
+    return (react_1.default.createElement(ErrorBoundary, { Error: exports.ErrorComponent },
+        react_1.default.createElement("div", { id: "xplus-devtools-container" },
+            " ",
+            react_1.default.createElement("div", { id: "usex-devtools", style: {
+                    zIndex: 1000000000,
+                    height: "100%",
+                    width: "420px",
+                    maxWidth: "100%",
+                    position: "fixed",
+                    // background: "rgb(250,250,250)",
+                    background: "white",
+                    transition: "right 0.2s ",
+                    top: 0,
+                    right: showTools ? "0px" : "-420px",
+                    color: "#444",
+                    overflow: "auto",
+                    boxShadow: "rgb(202 204 204) 0px 0px 10px 0px",
+                    fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"',
+                } },
+                react_1.default.createElement("div", { style: {
+                        textAlign: "center",
                         background: "white",
-                        transition: "right 0.2s ",
-                        top: 0,
-                        right: showTools ? "0px" : "-420px",
-                        color: "#444",
-                        overflow: "auto",
-                        boxShadow: "rgb(202 204 204) 0px 0px 10px 0px",
-                        fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"',
-                    }, children: [(0, jsx_runtime_1.jsx)("div", { style: {
-                                textAlign: "center",
-                                background: "white",
-                                borderLeft: "1px solid #CCC",
-                                padding: "10px",
-                            }, children: (0, jsx_runtime_1.jsx)("span", { style: { fontWeight: "bold", fontSize: "18px" }, children: "x-plus Dev Tools" }) }), (0, jsx_runtime_1.jsx)(ErrorBoundary, { Error: exports.ErrorComponent, children: Object.keys(exports.xRefs).map(function (key) {
-                                var stateValue = exports.xRefs[key];
-                                return stateValue ? ((0, jsx_runtime_1.jsx)(ErrorBoundary, { Error: exports.ErrorComponent, children: (0, jsx_runtime_1.jsx)("div", { children: (0, jsx_runtime_1.jsx)(exports.Collapsable, { label: key, state: stateValue, children: (0, jsx_runtime_1.jsx)(ErrorBoundary, { Error: exports.ErrorComponent, children: (0, jsx_runtime_1.jsx)(exports.Switch, { State: stateValue }) }) }) }, key) })) : ((0, jsx_runtime_1.jsx)(jsx_runtime_1.Fragment, {}));
-                            }) }), (0, jsx_runtime_1.jsx)(ErrorBoundary, { Error: exports.ErrorComponent, children: Object.keys(exports.yRefs).map(function (key) {
-                                var stateValue = exports.yRefs[key];
-                                return stateValue ? ((0, jsx_runtime_1.jsx)(ErrorBoundary, { Error: exports.ErrorComponent, children: (0, jsx_runtime_1.jsx)("div", { children: (0, jsx_runtime_1.jsx)(exports.Collapsable, { label: key + " (XForm)", state: stateValue, isUseXState: false, children: (0, jsx_runtime_1.jsx)(ErrorBoundary, { Error: exports.ErrorComponent, children: (0, jsx_runtime_1.jsx)(exports.SwitchY, { State: stateValue }) }) }) }, key) })) : ((0, jsx_runtime_1.jsx)(jsx_runtime_1.Fragment, {}));
-                            }) }), Object.keys(exports.xRefs).length === 0 && ((0, jsx_runtime_1.jsxs)("div", { style: { textAlign: "center", marginTop: "10px" }, children: [" ", (0, jsx_runtime_1.jsx)("i", { children: "No States are created using useX" })] }))] }), !hideXPlusIcon && ((0, jsx_runtime_1.jsx)("div", { onMouseDown: function () {
-                        setShowTools(keepOpen || !showTools);
-                    }, id: "usex-devtools-holder", style: __assign({ zIndex: 1000000001, width: "50px", height: "50px", 
-                        //background: "#E74C3C",
-                        background: "green", borderRadius: "50px", position: "fixed", boxShadow: "0px 0px 10px 1px #CCC", cursor: "pointer" }, XIconPosition), children: (0, jsx_runtime_1.jsxs)("span", { style: {
-                            left: "14px",
-                            position: "absolute",
-                            top: "3px",
-                            fontFamily: '"Comic Sans MS", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"',
-                            fontWeight: "bold",
-                            fontSize: "25px",
-                            color: "white",
-                            fontStyle: "italic",
-                        }, children: ["x", (0, jsx_runtime_1.jsx)("span", { style: {
-                                    display: "inline-block",
-                                    marginTop: "6px",
-                                    fontSize: "20px",
-                                    verticalAlign: "top",
-                                }, children: "+" })] }) }))] }) }));
+                        borderLeft: "1px solid #CCC",
+                        padding: "10px",
+                    } },
+                    react_1.default.createElement("span", { style: { fontWeight: "bold", fontSize: "18px" } }, "x-plus Dev Tools")),
+                react_1.default.createElement(ErrorBoundary, { Error: exports.ErrorComponent }, Object.keys(exports.xRefs).map((key) => {
+                    const stateValue = exports.xRefs[key];
+                    return stateValue ? (react_1.default.createElement(ErrorBoundary, { Error: exports.ErrorComponent },
+                        react_1.default.createElement("div", { key: key },
+                            react_1.default.createElement(exports.Collapsable, { label: key, state: stateValue },
+                                react_1.default.createElement(ErrorBoundary, { Error: exports.ErrorComponent },
+                                    react_1.default.createElement(exports.Switch, { State: stateValue })))))) : (react_1.default.createElement(react_1.default.Fragment, null));
+                })),
+                react_1.default.createElement(ErrorBoundary, { Error: exports.ErrorComponent }, Object.keys(exports.yRefs).map((key) => {
+                    const stateValue = exports.yRefs[key];
+                    return stateValue ? (react_1.default.createElement(ErrorBoundary, { Error: exports.ErrorComponent },
+                        react_1.default.createElement("div", { key: key },
+                            react_1.default.createElement(exports.Collapsable, { label: key + " (XForm)", state: stateValue, isUseXState: false },
+                                react_1.default.createElement(ErrorBoundary, { Error: exports.ErrorComponent },
+                                    react_1.default.createElement(exports.SwitchY, { State: stateValue })))))) : (react_1.default.createElement(react_1.default.Fragment, null));
+                })),
+                Object.keys(exports.xRefs).length === 0 && (react_1.default.createElement("div", { style: { textAlign: "center", marginTop: "10px" } },
+                    " ",
+                    react_1.default.createElement("i", null, "No States are created using useX")))),
+            !hideXPlusIcon && (react_1.default.createElement("div", { onMouseDown: () => {
+                    setShowTools(keepOpen || !showTools);
+                }, id: "usex-devtools-holder", style: {
+                    zIndex: 1000000001,
+                    width: "50px",
+                    height: "50px",
+                    //background: "#E74C3C",
+                    background: "green",
+                    borderRadius: "50px",
+                    position: "fixed",
+                    boxShadow: "0px 0px 10px 1px #CCC",
+                    cursor: "pointer",
+                    ...XIconPosition,
+                } },
+                react_1.default.createElement("span", { style: {
+                        left: "14px",
+                        position: "absolute",
+                        top: "3px",
+                        fontFamily: '"Comic Sans MS", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"',
+                        fontWeight: "bold",
+                        fontSize: "25px",
+                        color: "white",
+                        fontStyle: "italic",
+                    } },
+                    "x",
+                    react_1.default.createElement("span", { style: {
+                            display: "inline-block",
+                            marginTop: "6px",
+                            fontSize: "20px",
+                            verticalAlign: "top",
+                        } }, "+")))))));
 };
 exports.UseXDevTools = UseXDevTools;
-var ValueRenderer = function (_a) {
-    var text = _a.text;
-    var _b = (0, react_1.useState)(false), highlighted = _b[0], setHighlighted = _b[1];
-    var _c = (0, react_1.useState)(true), firstRender = _c[0], setFirstRender = _c[1];
-    (0, react_1.useEffect)(function () {
+const ValueRenderer = ({ text }) => {
+    const [highlighted, setHighlighted] = (0, react_1.useState)(false);
+    const [firstRender, setFirstRender] = (0, react_1.useState)(true);
+    (0, react_1.useEffect)(() => {
         if (!firstRender) {
             setHighlighted(true);
-            var timer_1 = setTimeout(function () {
+            const timer = setTimeout(() => {
                 setHighlighted(false);
             }, 300);
-            return function () { return clearTimeout(timer_1); };
+            return () => clearTimeout(timer);
         }
         else {
             setFirstRender(false);
         }
     }, [text]);
-    var highlightStyle = highlighted
+    const highlightStyle = highlighted
         ? {
             backgroundColor: "rgba(0, 255, 0, 0.5)",
             transition: "background-color 0s",
@@ -903,81 +973,73 @@ var ValueRenderer = function (_a) {
             backgroundColor: "rgba(0, 255, 0, 0)",
             transition: "background-color 2s",
         };
-    return ((0, jsx_runtime_1.jsx)("span", { title: text + "", style: __assign(__assign({}, highlightStyle), { padding: "0px 5px", borderRadius: "4px" }), children: text === null ? ((0, jsx_runtime_1.jsx)("span", { style: { color: "orange" }, children: "null" })) : text === undefined ? ((0, jsx_runtime_1.jsx)("span", { style: { color: "orange" }, children: "undefined" })) : typeof text === "function" ? ((0, jsx_runtime_1.jsx)("b", { children: "Function" })) : text === "" ? ((0, jsx_runtime_1.jsx)("i", { children: "''" })) : typeof text === "string" ? ((0, jsx_runtime_1.jsx)("span", { style: { color: "#444" }, children: text })) : ((text + "").slice(0, 100) + "" + ((text + "").length > 100 ? "..." : "")) }));
+    return (react_1.default.createElement("span", { title: text + "", style: {
+            ...highlightStyle,
+            padding: "0px 5px",
+            borderRadius: "4px",
+        } }, text === null ? (react_1.default.createElement("span", { style: { color: "orange" } }, "null")) : text === undefined ? (react_1.default.createElement("span", { style: { color: "orange" } }, "undefined")) : typeof text === "function" ? (react_1.default.createElement("b", null, "Function")) : text === "" ? (react_1.default.createElement("i", null, "''")) : typeof text === "string" ? (react_1.default.createElement("span", { style: { color: "#444" } }, text)) : ((text + "").slice(0, 100) + "" + ((text + "").length > 100 ? "..." : ""))));
 };
 exports.ValueRenderer = ValueRenderer;
 exports.XFetchConfig = {
     onBeforeFetch: undefined,
 };
-function xFetch(url, method, payload, qsObj, headers, signal) {
-    if (url === void 0) { url = "/"; }
-    if (method === void 0) { method = "get"; }
-    if (payload === void 0) { payload = null; }
-    if (qsObj === void 0) { qsObj = {}; }
-    if (headers === void 0) { headers = {}; }
-    if (signal === void 0) { signal = null; }
-    return __awaiter(this, void 0, void 0, function () {
-        var options, _a, queryString;
-        return __generator(this, function (_b) {
-            switch (_b.label) {
-                case 0:
-                    options = {
-                        url: url,
-                        method: method,
-                        headers: __assign({ "Content-Type": "application/json" }, headers),
-                        qsObj: qsObj,
-                        payload: payload,
-                    };
-                    _a = exports.XFetchConfig.onBeforeFetch;
-                    if (!_a) return [3 /*break*/, 2];
-                    return [4 /*yield*/, exports.XFetchConfig.onBeforeFetch(options)];
-                case 1:
-                    _a = (_b.sent());
-                    _b.label = 2;
-                case 2:
-                    _a;
-                    // if (payload) options.body = JSON.stringify(payload);
-                    if (options.qsObj) {
-                        queryString = Object.keys(options.qsObj)
-                            .map(function (key) {
-                            return "".concat(encodeURIComponent(key), "=").concat(encodeURIComponent(options.qsObj[key]));
-                        })
-                            .join("&");
-                        url += "?".concat(queryString);
-                    }
-                    return [4 /*yield*/, fetch(url, {
-                            headers: options.headers || {},
-                            body: options.payload ? JSON.stringify(options.payload) : undefined,
-                            method: options.method,
-                            signal: signal,
-                        })];
-                case 3: return [2 /*return*/, _b.sent()];
-            }
-        });
+async function xFetch(url = "/", method = "get", payload = null, qsObj = {}, headers = {}, signal = null) {
+    // Create query string from qsObj
+    const options = {
+        url,
+        method,
+        headers: {
+            "Content-Type": "application/json",
+            ...headers,
+        },
+        qsObj,
+        payload,
+    };
+    exports.XFetchConfig.onBeforeFetch && (await exports.XFetchConfig.onBeforeFetch(options));
+    // if (payload) options.body = JSON.stringify(payload);
+    if (options.qsObj) {
+        const queryString = Object.keys(options.qsObj)
+            .map((key) => `${encodeURIComponent(key)}=${encodeURIComponent(options.qsObj[key])}`)
+            .join("&");
+        url += `?${queryString}`;
+    }
+    return await fetch(url, {
+        headers: options.headers || {},
+        body: options.payload ? JSON.stringify(options.payload) : undefined,
+        method: options.method,
+        signal,
     });
+    // const data = await response.json();
+    // if (response.ok) {
+    //   return data; // Resolve with the data if the API call is successful
+    // } else {
+    //
+    //   throw new Error(
+    //     JSON.stringify({
+    //       status: response.status,
+    //       statusText: response.statusText,
+    //       error: response.body,
+    //     })
+    //   );
+    // }
 }
 exports.xFetch = xFetch;
-var useXFetch = function (url, qsObj, method, payload, headers) {
-    if (url === void 0) { url = "/"; }
-    if (qsObj === void 0) { qsObj = {}; }
-    if (method === void 0) { method = "get"; }
-    if (payload === void 0) { payload = null; }
-    if (headers === void 0) { headers = {}; }
-    var _a = (0, react_1.useState)(false), isLoading = _a[0], setIsLoading = _a[1];
-    var _b = (0, react_1.useState)(null), error = _b[0], setError = _b[1];
-    var _c = (0, react_1.useState)(null), data = _c[0], setData = _c[1];
-    var _d = (0, react_1.useState)(""), status = _d[0], setStatus = _d[1];
-    var _e = (0, react_1.useState)(0), count = _e[0], setCount = _e[1];
-    var _f = (0, react_1.useState)(false), loadSilently = _f[0], setLoadSilently = _f[1];
-    var _g = (0, react_1.useState)(0), statusCode = _g[0], setStatusCode = _g[1];
-    var _h = (0, react_1.useState)(null), controller = _h[0], setController = _h[1];
-    var cancel = function () {
+const useXFetch = (url = "/", qsObj = {}, method = "get", payload = null, headers = {}) => {
+    const [isLoading, setIsLoading] = (0, react_1.useState)(false);
+    const [error, setError] = (0, react_1.useState)(null);
+    const [data, setData] = (0, react_1.useState)(null);
+    const [status, setStatus] = (0, react_1.useState)("");
+    const [count, setCount] = (0, react_1.useState)(0);
+    const [loadSilently, setLoadSilently] = (0, react_1.useState)(false);
+    const [statusCode, setStatusCode] = (0, react_1.useState)(0);
+    const [controller, setController] = (0, react_1.useState)(null);
+    const cancel = () => {
         if (controller && controller.abort())
             setStatus("cancelled");
         setController(null);
     };
-    (0, react_1.useEffect)(function () {
-        var doit = function () {
+    (0, react_1.useEffect)(() => {
+        const doit = () => {
             if (count > 0) {
                 if (controller) {
                     cancel();
@@ -987,43 +1049,29 @@ var useXFetch = function (url, qsObj, method, payload, headers) {
                     !loadSilently && setIsLoading(true);
                     setError(null);
                     setStatus("loading");
-                    var controller_1 = new AbortController();
-                    setController(controller_1);
-                    xFetch(url, method, payload, qsObj, headers, controller_1.signal)
-                        .then(function (response) { return __awaiter(void 0, void 0, void 0, function () {
-                        var _a, _b;
-                        var _c;
-                        return __generator(this, function (_d) {
-                            switch (_d.label) {
-                                case 0:
-                                    setStatusCode(response.status);
-                                    if (!response.ok) return [3 /*break*/, 2];
-                                    _a = setData;
-                                    return [4 /*yield*/, response.json()];
-                                case 1:
-                                    _a.apply(void 0, [_d.sent()]);
-                                    setStatus("success");
-                                    setError(null);
-                                    return [3 /*break*/, 4];
-                                case 2:
-                                    _b = setError;
-                                    _c = {};
-                                    return [4 /*yield*/, response.json()];
-                                case 3:
-                                    _b.apply(void 0, [(_c.body = _d.sent(),
-                                            _c.message = "error occured",
-                                            _c)]);
-                                    setStatus("error");
-                                    setData(null);
-                                    _d.label = 4;
-                                case 4: return [2 /*return*/];
-                            }
-                        });
-                    }); })
-                        .catch(function (error) {
+                    const controller = new AbortController();
+                    setController(controller);
+                    xFetch(url, method, payload, qsObj, headers, controller.signal)
+                        .then(async (response) => {
+                        setStatusCode(response.status);
+                        if (response.ok) {
+                            setData(await response.json());
+                            setStatus("success");
+                            setError(null);
+                        }
+                        else {
+                            setError({
+                                body: await response.json(),
+                                message: "error occured",
+                            });
+                            setStatus("error");
+                            setData(null);
+                        }
+                    })
+                        .catch((error) => {
                         setError({ body: error, message: (error === null || error === void 0 ? void 0 : error.message) || "" });
                     })
-                        .finally(function () {
+                        .finally(() => {
                         setController(null);
                         setIsLoading(false);
                         setLoadSilently(false);
@@ -1033,86 +1081,69 @@ var useXFetch = function (url, qsObj, method, payload, headers) {
         };
         doit();
     }, [count]);
-    (0, react_1.useEffect)(function () {
-        return function () {
+    (0, react_1.useEffect)(() => {
+        return () => {
             cancel();
         };
     }, []);
-    var call = function () {
+    const call = () => {
         setCount(count + 1);
     };
-    var callSilently = function () {
+    const callSilently = () => {
         setCount(count + 1);
         setLoadSilently(true);
     };
     return {
-        isLoading: isLoading,
-        data: data,
-        error: error,
-        status: status,
-        call: call,
-        cancel: cancel,
-        callSilently: callSilently,
-        statusCode: statusCode,
+        isLoading,
+        data,
+        error,
+        status,
+        call,
+        cancel,
+        callSilently,
+        statusCode,
     };
 };
 exports.useXFetch = useXFetch;
-var useXAsync = function (asyncFunction) {
-    var _a = (0, react_1.useState)(false), isLoading = _a[0], setIsLoading = _a[1];
-    var _b = (0, react_1.useState)(null), data = _b[0], setData = _b[1];
-    var _c = (0, react_1.useState)(null), error = _c[0], setError = _c[1];
-    var _d = (0, react_1.useState)("idle"), status = _d[0], setStatus = _d[1];
-    var call = function () {
-        var args = [];
-        for (var _i = 0; _i < arguments.length; _i++) {
-            args[_i] = arguments[_i];
-        }
-        return __awaiter(void 0, void 0, void 0, function () {
-            var result, err_1;
-            return __generator(this, function (_a) {
-                switch (_a.label) {
-                    case 0:
-                        if (!!isLoading) return [3 /*break*/, 5];
-                        setIsLoading(true);
-                        setStatus("loading");
-                        setError(null);
-                        _a.label = 1;
-                    case 1:
-                        _a.trys.push([1, 3, 4, 5]);
-                        return [4 /*yield*/, asyncFunction.apply(void 0, args)];
-                    case 2:
-                        result = _a.sent();
-                        setData(result);
-                        setError(null);
-                        setStatus("success");
-                        return [3 /*break*/, 5];
-                    case 3:
-                        err_1 = _a.sent();
-                        if ((err_1 === null || err_1 === void 0 ? void 0 : err_1.name) !== "AbortError") {
-                            setError(err_1);
-                            setData(null);
-                            setStatus("error");
-                        }
-                        return [3 /*break*/, 5];
-                    case 4:
-                        setIsLoading(false);
-                        return [7 /*endfinally*/];
-                    case 5: return [2 /*return*/];
+const useXAsync = (asyncFunction) => {
+    const [isLoading, setIsLoading] = (0, react_1.useState)(false);
+    const [data, setData] = (0, react_1.useState)(null);
+    const [error, setError] = (0, react_1.useState)(null);
+    const [status, setStatus] = (0, react_1.useState)("idle");
+    const call = async (...args) => {
+        if (!isLoading) {
+            setIsLoading(true);
+            setStatus("loading");
+            setError(null);
+            try {
+                const result = await asyncFunction(...args);
+                setData(result);
+                setError(null);
+                setStatus("success");
+            }
+            catch (err) {
+                if ((err === null || err === void 0 ? void 0 : err.name) !== "AbortError") {
+                    setError(err);
+                    setData(null);
+                    setStatus("error");
                 }
-            });
-        });
+            }
+            finally {
+                setIsLoading(false);
+            }
+        }
     };
     return {
-        isLoading: isLoading,
-        data: data,
-        error: error,
-        status: status,
-        call: call,
+        isLoading,
+        data,
+        error,
+        status,
+        call,
     };
 };
 exports.useXAsync = useXAsync;
 function hasNonEmptyValue(obj) {
-    for (var key in obj) {
+    for (let key in obj) {
         if (obj[key] !== null && obj[key] !== undefined) {
             if (typeof obj[key] === "string" && obj[key].trim() !== "") {
                 return true;
@@ -1150,23 +1181,22 @@ exports.hasNonEmptyValue = hasNonEmptyValue;
 /// set();
 ///
 function useXForm(CL, validateForm) {
-    var name = CL.name;
-    var _a = (0, react_1.useState)([]), globalError = _a[0], setGlobalError = _a[1];
-    var _b = (0, react_1.useState)(new CL()), data = _b[0], setD = _b[1];
-    var _c = (0, react_1.useState)(false), showValidations = _c[0], setShowValidations = _c[1];
-    var resetErrors = function () {
+    const name = CL.name;
+    const [globalError, setGlobalError] = (0, react_1.useState)([]);
+    const [data, setD] = (0, react_1.useState)(new CL());
+    const [showValidations, setShowValidations] = (0, react_1.useState)(false);
+    const resetErrors = () => {
         return resetPrimitiveValues(deepClone(data));
     };
-    var _d = (0, react_1.useState)(resetErrors()), errors = _d[0], setE = _d[1];
-    var _e = (0, react_1.useState)(0), count = _e[0], setCount = _e[1];
-    var setData = function (fn) {
-        var copy = deepClone(data);
+    const [errors, setE] = (0, react_1.useState)(resetErrors());
+    const [count, setCount] = (0, react_1.useState)(0);
+    const setData = (fn) => {
+        const copy = deepClone(data);
         typeof fn === "function" && fn();
-        var changeList = findDiff(copy, data);
-        var logs = exports.yRefs[name].logs;
-        Object.keys(changeList).forEach(function (key) {
-            var _a;
-            logs.unshift((_a = {}, _a[key] = changeList[key], _a));
+        const changeList = findDiff(copy, data);
+        const logs = exports.yRefs[name].logs;
+        Object.keys(changeList).forEach((key) => {
+            logs.unshift({ [key]: changeList[key] });
             if (logs.length > 20) {
                 logs.pop();
             }
@@ -1180,40 +1210,50 @@ function useXForm(CL, validateForm) {
         }
         setCount(count + 1);
         //@ts-ignore
-        setD(Array.isArray(data) ? __spreadArray([], data, true) : __assign({}, data));
+        setD(Array.isArray(data) ? [...data] : { ...data });
     };
-    var setErrors = function (fn) {
+    const setErrors = (fn) => {
         typeof fn === "function" && fn();
         setCount(count + 1);
-        setE(__assign({}, errors));
+        setE({ ...errors });
     };
     if (!exports.yRefs[name]) {
         exports.yRefs[name] = {
             logs: [],
         };
     }
-    (0, react_1.useEffect)(function () {
-        return function () {
+    (0, react_1.useEffect)(() => {
+        return () => {
             delete exports.yRefs[name];
         };
     }, []);
-    exports.yRefs[name] = __assign(__assign({}, exports.yRefs[name]), { data: data, errors: errors, resetForm: function (resetWith) {
-            if (resetWith === void 0) { resetWith = new CL(); }
+    exports.yRefs[name] = {
+        ...exports.yRefs[name],
+        data,
+        errors,
+        resetForm: (resetWith = new CL()) => {
             setD(resetWith);
-            setTimeout(function () {
+            setTimeout(() => {
                 resetErrors();
                 setShowValidations(false);
             }, 100);
-        }, setData: setData, setErrors: setErrors, globalError: globalError, setGlobalError: setGlobalError, set: function (path, newVal) {
-            setData(function () {
+        },
+        setData,
+        setErrors,
+        globalError,
+        setGlobalError,
+        set: (path, newVal) => {
+            setData(() => {
                 setStateX(data, path, newVal);
             });
-        }, setItem: function (key, newVal) {
-            setData(function () {
+        },
+        setItem: (key, newVal) => {
+            setData(() => {
                 data[key] = newVal;
             });
-        }, validate: function () {
-            var _globalError = validateForm(data, errors);
+        },
+        validate: () => {
+            const _globalError = validateForm(data, errors);
             setShowValidations(true);
             _globalError && setGlobalError(_globalError);
             setCount(count + 1);
@@ -1223,7 +1263,9 @@ function useXForm(CL, validateForm) {
             else {
                 return true;
             }
-        }, resetErrors: resetErrors });
+        },
+        resetErrors,
+    };
     return exports.yRefs[name];
     /// { }
     /// errors["test.test2"];
@@ -1288,7 +1330,7 @@ function resetPrimitiveValues(obj) {
         return "";
     }
     // Recursive case: obj is an object, so we iterate over its properties
-    for (var key in obj) {
+    for (let key in obj) {
         if (obj.hasOwnProperty(key)) {
             // Reset primitive values to an empty string
             if (typeof obj[key] !== "object" || obj[key] === null) {
@@ -1304,92 +1346,89 @@ function resetPrimitiveValues(obj) {
 }
 // usePrimitive
 function useQ(val) {
-    var setState = function (val) {
-        set(__assign(__assign({}, state), { val: val }));
+    const setState = (val) => {
+        set({ ...state, val });
     };
-    var _a = (0, react_1.useState)({
-        val: val,
+    const [state, set] = (0, react_1.useState)({
+        val,
         set: setState,
-    }), state = _a[0], set = _a[1];
+    });
     state.set = setState;
-    return __assign(__assign({}, state), { setQ: function (pathToObjectToChange, newVal) {
+    return {
+        ...state,
+        setQ: (pathToObjectToChange, newVal) => {
             setStateX(state, pathToObjectToChange.split(".").slice(1).join("."), newVal);
             setState(state.val);
-        } });
+        },
+    };
 }
 exports.useQ = useQ;
 function xEvents(arr) {
-    var result = {};
-    for (var _i = 0, arr_1 = arr; _i < arr_1.length; _i++) {
-        var item = arr_1[_i];
+    const result = {};
+    for (const item of arr) {
         result[item] = { name: item };
     }
     return result;
 }
 exports.xEvents = xEvents;
-function usePagination(initialPage, initialTotalPages, initialItemsPerPage) {
-    if (initialPage === void 0) { initialPage = 1; }
-    if (initialTotalPages === void 0) { initialTotalPages = -1; }
-    if (initialItemsPerPage === void 0) { initialItemsPerPage = 10; }
-    var _a = (0, react_1.useState)(initialPage), currentPage = _a[0], setPage = _a[1];
-    var _b = (0, react_1.useState)(initialTotalPages), totalPages = _b[0], setTotalPages = _b[1];
-    var _c = (0, react_1.useState)(initialItemsPerPage), itemsPerPage = _c[0], setItemsPerPage = _c[1];
-    var next = function () {
-        setPage(function (prevPage) { return prevPage + 1; });
+function usePagination(initialPage = 1, initialTotalPages = -1, initialItemsPerPage = 10) {
+    const [currentPage, setPage] = (0, react_1.useState)(initialPage);
+    const [totalPages, setTotalPages] = (0, react_1.useState)(initialTotalPages);
+    const [itemsPerPage, setItemsPerPage] = (0, react_1.useState)(initialItemsPerPage);
+    const next = () => {
+        setPage((prevPage) => prevPage + 1);
     };
-    var prev = function () {
-        setPage(function (prevPage) { return Math.max(prevPage - 1, 1); });
+    const prev = () => {
+        setPage((prevPage) => Math.max(prevPage - 1, 1));
     };
-    var resetPage = function () {
+    const resetPage = () => {
         setPage(1);
         setTotalPages(-1);
     };
     return {
-        currentPage: currentPage,
-        setPage: setPage,
-        next: next,
-        prev: prev,
-        setTotalPages: setTotalPages,
-        itemsPerPage: itemsPerPage,
-        totalPages: totalPages,
-        setItemsPerPage: setItemsPerPage,
-        resetPage: resetPage,
+        currentPage,
+        setPage,
+        next,
+        prev,
+        setTotalPages,
+        itemsPerPage,
+        totalPages,
+        setItemsPerPage,
+        resetPage,
     };
 }
 exports.usePagination = usePagination;
-function TimeRenderer(_a) {
-    var time = _a.time;
-    var _b = (0, react_1.useState)(0), count = _b[0], setCount = _b[1];
-    (0, react_1.useEffect)(function () {
-        var clear = setInterval(function () {
+function TimeRenderer({ time }) {
+    const [count, setCount] = (0, react_1.useState)(0);
+    (0, react_1.useEffect)(() => {
+        const clear = setInterval(() => {
             setCount(count + 1);
         }, 10000);
-        return function () {
+        return () => {
             clearInterval(clear);
         };
     }, [count]);
-    return (0, jsx_runtime_1.jsx)("span", { children: Timer(time) });
+    return react_1.default.createElement("span", null, Timer(time));
 }
-function hasScrollReachedTheEnd(event, reverse) {
-    if (reverse === void 0) { reverse = false; }
+function hasScrollReachedTheEnd(event, reverse = false) {
     if (event.target === document) {
         // Document scroll
-        var windowHeight = window.innerHeight;
-        var scrollY_1 = window.scrollY;
-        var documentHeight = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+        const windowHeight = window.innerHeight;
+        const scrollY = window.scrollY;
+        const documentHeight = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
         if (reverse) {
-            return scrollY_1 === 0;
+            return scrollY === 0;
         }
         else {
-            return scrollY_1 + windowHeight >= documentHeight;
+            return scrollY + windowHeight >= documentHeight;
         }
     }
     else if (event.target instanceof HTMLElement) {
         // Element scroll
-        var element = event.target;
-        var scrollTop = element.scrollTop;
-        var scrollHeight = element.scrollHeight;
-        var clientHeight = element.clientHeight;
+        const element = event.target;
+        const scrollTop = element.scrollTop;
+        const scrollHeight = element.scrollHeight;
+        const clientHeight = element.clientHeight;
         if (reverse) {
             return scrollTop === 0;
         }
@@ -1399,9 +1438,9 @@ function hasScrollReachedTheEnd(event, reverse) {
     }
     else {
         // Window scroll
-        var scrollHeight = document.documentElement.scrollHeight;
-        var scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
-        var clientHeight = window.innerHeight;
+        const scrollHeight = document.documentElement.scrollHeight;
+        const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+        const clientHeight = window.innerHeight;
         if (reverse) {
             return scrollTop === 0;
         }
@@ -1416,21 +1455,21 @@ function deepClone(obj) {
         return obj;
     }
     if (Array.isArray(obj)) {
-        return obj.map(function (item) { return deepClone(item); });
+        return obj.map((item) => deepClone(item));
     }
-    return Object.keys(obj).reduce(function (acc, key) {
+    return Object.keys(obj).reduce((acc, key) => {
         acc[key] = deepClone(obj[key]);
         return acc;
     }, {});
 }
 exports.deepClone = deepClone;
 function getMethodNames(obj) {
-    var methodNames = [];
-    var prototype = obj;
+    const methodNames = [];
+    let prototype = obj;
     while (prototype && prototype !== Object.prototype) {
-        var keys = Reflect.ownKeys(prototype);
-        keys.forEach(function (key) {
-            var value = prototype[key];
+        const keys = Reflect.ownKeys(prototype);
+        keys.forEach((key) => {
+            const value = prototype[key];
             if (typeof value === "function" && key !== "constructor") {
                 methodNames.push(key);
             }
@@ -1440,21 +1479,20 @@ function getMethodNames(obj) {
     return methodNames;
 }
 function getFunctionParameterNames(func) {
-    var functionString = func.toString();
-    var parameterList = functionString
+    const functionString = func.toString();
+    const parameterList = functionString
         .slice(functionString.indexOf("(") + 1, functionString.lastIndexOf(")"))
         .split(",")
-        .map(function (param) { return param.trim(); });
-    var namedParameters = [];
-    var isRestParameter = false;
-    for (var _i = 0, parameterList_1 = parameterList; _i < parameterList_1.length; _i++) {
-        var param = parameterList_1[_i];
+        .map((param) => param.trim());
+    const namedParameters = [];
+    let isRestParameter = false;
+    for (const param of parameterList) {
         if (param.startsWith("...")) {
             // Handle rest parameter
-            var paramName = param.substring(3).trim();
+            const paramName = param.substring(3).trim();
             isRestParameter = true;
             // Add the rest parameter and exit the loop
-            namedParameters.push("...".concat(paramName));
+            namedParameters.push(`...${paramName}`);
             break;
         }
         else if (param.includes("{") || param.includes("[")) {
@@ -1462,10 +1500,10 @@ function getFunctionParameterNames(func) {
         }
         else {
             // Handle named parameter
-            var defaultIndex = param.indexOf("=");
+            const defaultIndex = param.indexOf("=");
             if (defaultIndex !== -1) {
                 // Handle default parameter
-                var paramName = param.substring(0, defaultIndex).trim();
+                const paramName = param.substring(0, defaultIndex).trim();
                 namedParameters.push(paramName);
             }
             else {
@@ -1486,11 +1524,11 @@ function objFromArray(keys, values) {
     if (keys.length > values.length) {
         throw new Error("Keys array is longer than values array");
     }
-    var result = {};
-    for (var i = 0; i < keys.length; i++) {
-        var key = keys[i];
+    const result = {};
+    for (let i = 0; i < keys.length; i++) {
+        const key = keys[i];
         if (key.startsWith("...")) {
-            var restKey = key.substring(3);
+            const restKey = key.substring(3);
             result[restKey] = values.slice(i);
             break;
         }
@@ -1509,7 +1547,7 @@ function objFromArray(keys, values) {
 // }
 function buildPayload(fn, props) {
     try {
-        var params = getFunctionParameterNames(fn);
+        const params = getFunctionParameterNames(fn);
         return params.join("").trim().split("").length > 0
             ? objFromArray(params, props)
             : props;
@@ -1519,7 +1557,7 @@ function buildPayload(fn, props) {
     }
 }
 function buildObjectOrArrayPreview(obj) {
-    var val = Object.keys(obj).slice(0, 5).join(", ");
+    let val = Object.keys(obj).slice(0, 5).join(", ");
     if (val.length > 10)
         val = val.substring(0, 15) + "...";
     else if (Object.keys(obj).length > 4) {
@@ -1531,48 +1569,48 @@ function Timer(targetTime) {
     if (!targetTime || typeof targetTime !== "string") {
         return "";
     }
-    var now = new Date();
-    var target = new Date();
-    var _a = targetTime.split(":").map(Number), hh = _a[0], mm = _a[1], ss = _a[2], ms = _a[3];
+    const now = new Date();
+    const target = new Date();
+    const [hh, mm, ss, ms] = targetTime.split(":").map(Number);
     target.setHours(hh);
     target.setMinutes(mm);
     target.setSeconds(ss);
     target.setMilliseconds(ms);
-    var timeDifference = now - target;
+    const timeDifference = now - target;
     if (timeDifference < 2000) {
         return "Just now";
     }
     else if (timeDifference < 60000) {
-        var secondsAgo = Math.floor(timeDifference / 1000);
-        return "".concat(secondsAgo, " s ago");
+        const secondsAgo = Math.floor(timeDifference / 1000);
+        return `${secondsAgo} s ago`;
     }
     else if (timeDifference < 3600000) {
-        var minutesAgo = Math.floor(timeDifference / 60000);
-        return "".concat(minutesAgo, " m ago");
+        const minutesAgo = Math.floor(timeDifference / 60000);
+        return `${minutesAgo} m ago`;
     }
     else {
         return targetTime;
     }
 }
 function formatTimeExtended(timeString) {
-    var _a = timeString.split(":").map(Number), hh = _a[0], mm = _a[1], ss = _a[2], ms = _a[3];
-    var date = new Date(); // Create a new Date object
+    const [hh, mm, ss, ms] = timeString.split(":").map(Number);
+    const date = new Date(); // Create a new Date object
     date.setHours(hh);
     date.setMinutes(mm);
     date.setSeconds(ss);
     date.setMilliseconds(ms);
-    var hours = date.getHours();
-    var minutes = date.getMinutes();
-    var seconds = date.getSeconds();
-    var milliseconds = date.getMilliseconds();
-    var amPm = hours >= 12 ? "pm" : "am";
+    let hours = date.getHours();
+    let minutes = date.getMinutes();
+    let seconds = date.getSeconds();
+    let milliseconds = date.getMilliseconds();
+    const amPm = hours >= 12 ? "pm" : "am";
     if (hours > 12) {
         hours -= 12;
     }
     else if (hours === 0) {
         hours = 12;
     }
-    var formattedTime = hours.toString().padStart(2, "0") +
+    const formattedTime = hours.toString().padStart(2, "0") +
         ":" +
         minutes.toString().padStart(2, "0") +
         " " +
@@ -1584,3 +1622,5 @@ function formatTimeExtended(timeString) {
         "ms";
     return formattedTime;
 }
+/// useX(CL);
+//# sourceMappingURL=useX.js.map
