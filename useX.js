@@ -264,7 +264,6 @@ function useX(CL, Selectors) {
                     }
                 });
                 if (exports.xConfig.enableDebugging) {
-                    debugger;
                     let payload = [...props].length > 0 ? props : undefined;
                     if ([...props].length > 0)
                         payload = buildPayload(fn, [...props]);

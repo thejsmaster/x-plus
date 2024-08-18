@@ -1,11 +1,11 @@
 {
   "name": "x-plus",
-  "version": "7.0.12",
+  "version": "7.0.13",
   "type": "commonjs",
   "author": "Sean Freeman",
   "scripts": {
-    "dev": "tsc",
-    "build": "tsc"
+    "dev": "tsc useX.tsx  --module commonjs --target es2018 --declaration --declarationMap --sourceMap --jsx react --esModuleInterop",
+    "build": "tsc useX.tsx  --module commonjs --target es2018 --declaration --declarationMap --sourceMap --jsx react --esModuleInterop"
   },
   "dependencies": {
     "react": "^18.2.0",

@@ -311,7 +311,6 @@ export function useX<T extends Object, S extends Object>(
         });
 
         if (xConfig.enableDebugging) {
-          debugger;
           let payload = [...props].length > 0 ? props : undefined;
           if ([...props].length > 0) payload = buildPayload(fn, [...props]);
           const log = {
