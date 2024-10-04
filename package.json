@@ -1,6 +1,6 @@
 {
   "name": "x-plus",
-  "version": "7.0.13",
+  "version": "10.0.0-beta.1",
   "type": "commonjs",
   "author": "Sean Freeman",
   "scripts": {
@@ -21,7 +21,7 @@
     "eslint-plugin-react-refresh": "^0.4.3",
     "typescript": "^5.2.2"
   },
-  "description": "A React State Management Library similar and alternative to mobx, redux.etc. it's the simplest, smallest and fastest state management library for react with dev tools support.",
+  "description": "A React State Management Library similar to mobx, redux.etc. it's the simplest, smallest and fastest state management library for react with dev tools support.",
   "main": "useX.js",
   "repository": {
     "type": "git",
