@@ -1,14 +1,8 @@
-interface Change {
-    path: string;
-    from: "update";
-    type: "add" | "update" | "delete";
-    value: any;
-    id: string;
-}
-export declare function create<T extends Record<string, any>>(state: T): {
+export declare function x<T extends Record<string, any>>(state: T): {
     getState: () => T;
-    subscribe: (callback: (changes: Change[]) => void) => () => void;
+    subscribe: (fn: Function) => () => Function[];
 };
-export declare function useX(store: any): any;
-export {};
-//# sourceMappingURL=useX.d.ts.map
+export declare function useX<T extends Object>(store: {
+    getState: () => T;
+    subscribe: Function;
+}): T;

@@ -1,10 +1,8 @@
-# x-plus
+# x-plus (0.5kb gzipped)
 
 ### Easy State Management
 
-**x-plus** is a library that makes the state management easy for react. it offers a custom hook called **useX** that takes a class as prop which will be used to create state. usex returns an object of that class whose props can be directly used in the component.
-
-**note** - please make sure your class contains properties (data) and only non-async set functions. class should not contain any functions that get data but not set data. 
+**x-plus** is a simple, small (0.5kb gzipped), fast state management library for react. **x** is used to create a store from an object with data and methods to get/set that data. **useX** is used inside a component to consume that state. it's well tested. and highly recommended for large complex applications.
 
 ### Installation
 
@@ -16,51 +14,40 @@ npm install x-plus
 
 ### Playground
 
-https://stackblitz.com/edit/vitejs-vite-yecopw?file=src%2FApp.tsx&terminal=dev
-
-With Devtools enabled :
-https://stackblitz.com/edit/vitejs-vite-og4cza?file=src%2FApp.tsx&terminal=dev
+https://stackblitz.com/edit/vitejs-vite-aj3kdd?file=src%2Fcreate.ts,src%2FApp.tsx&terminal=dev
 
 ### Usage
 
 ```typescript
-import { useX } from "x-plus";
 import { useEffect } from "react";
 
-class Counter {
-  count = 0;
-  address = {
-    home: {
-      street: "Test street",
-      country: "Test Country",
-      state: "Test State",
-    },
-  };
+import { x, useX } from "./create";
+
+const state = x({
+  count: 0,
+  address: { street: { street1: "" }, emails: ["test@test.com"] },
   incr() {
     this.count++;
-  }
-  setStreet(val: string) {
-    this.address.home.street = val;
-  }
-}
+  },
+  setStreet1(newStreet: string) {
+    this.address = { ...this.address, street: { street1: newStreet } };
+  },
+});
 
 function App() {
-  const { count, incr, address, setStreet } = useX(Counter);
-  useEffect(() => {
-    console.log("count changed");
-  }, [count]);
+  const { count, incr, address, setStreet1 } = useX(state);
+
   useEffect(() => {
     console.log("address changed");
-  }, [address]);
+  }, [address?.street]);
+
   return (
     <>
-      <div> {count}</div>
-      <button onClick={incr}>Click to increment</button>
-      <br />
+      <button onClick={incr}>{count}</button> <br />
       <input
         type="text"
-        value={address.home.street}
-        onChange={(e) => setStreet(e.currentTarget.value)}
+        value={address?.street?.street1}
+        onChange={(e) => setStreet1(e.target.value)}
       />
     </>
   );
