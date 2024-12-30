@@ -1,42 +1,33 @@
-# x-plus (0.3kb gzipped)
+### Simple and Efficient State Management - Just 0.3kb Gzipped
+x-plus provides two functions to manage state for your react application.
+you can have as many stores as you want unlike redux. 
 
-### no nonsense. pure state management.
+x - use it to create a store.
+useX - use it to consume the state.
 
-**x-plus** is a simple and the smallest state management library for react. **x** is used to create a store from an object. **useX** is used inside a component to consume that state.
+### Playground
 
-### Usage
+[stackblitz example](https://stackblitz.com/edit/vitejs-vite-aj3kdd?file=src%2Fcreate.ts,src%2FApp.tsx&terminal=dev)
+
+### example
 
 ```typescript
 import { x, useX } from "x-plus";
 
-// create a store
 const countX = x({ count: 0 });
-
-// get the current state
-// countX.getState()  {count:0}
-
-// set the state
-const incrCount = () => countX.setState((s) => ({ ...s, count: s.count + 1 }));
 
 function App() {
   const { count } = useX(countX);
-  
-  useEffect(()=>{
-    return countX.reset(); // reset the state on unmount if needed
-  },[])
+  const incr = () => countX({ count: count + 1 });
   return (
     <>
-      <h1 onClick={incrCount}>{count}</h1> <br />
+      <h1 onClick={incr}>{count}</h1> <br />
     </>
   );
 }
 
 export default App;
 ```
-
-### Playground
-
-https://stackblitz.com/edit/vitejs-vite-aj3kdd?file=src%2Fcreate.ts,src%2FApp.tsx&terminal=dev
 
 ### API
 
