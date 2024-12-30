@@ -5,9 +5,9 @@ import terser from "@rollup/plugin-terser";
 import obfuscatorPlugin from "rollup-plugin-obfuscator";
 
 export default {
-  input: "useX.tsx",
+  input: "index.ts",
   output: {
-    file: "useX.js",
+    file: "index.js",
     format: "cjs",
     sourcemap: false,
   },

@@ -1,14 +1,14 @@
 {
   "name": "x-plus",
-  "version": "10.0.0-beta.6",
+  "version": "11.0.0-beta.1",
   "type": "module",
   "author": "Sean Freeman",
   "scripts": {
     "build": "rollup -c"
   },
-  "dependencies": {
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
   },
   "devDependencies": {
     "@rollup/plugin-commonjs": "^25.0.7",
@@ -29,7 +29,7 @@
     "rollup-plugin-typescript2": "^0.36.0"
   },
   "description": "A React State Management Library similar to mobx, redux.etc. it's the simplest, smallest and fastest state management library for react with dev tools support.",
-  "main": "useX.js",
+  "main": "index.js",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/thejsmaster/x-plus.git"
