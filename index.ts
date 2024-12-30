@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
-function x<T>(state: T): ((
+
+export function x<T>(state: T): ((
   newStateOrFunction?: T | ((oldState: T) => T)
 ) => T) & {
   subscribe: (fn: any) => () => void;
@@ -35,6 +36,6 @@ function x<T>(state: T): ((
   return fn;
 }
 export default x;
-export const useX = (state: ReturnType<typeof x>) => {
+export function useX<T>(state: ReturnType<typeof x<T>>) {
   return useSyncExternalStore(state.subscribe, state.getState);
 };
