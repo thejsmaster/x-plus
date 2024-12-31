@@ -2,6 +2,7 @@
 x-plus provides two functions to manage state for your react application.
 
 x - use it to create a store.
+
 useX - use it to consume the state.
 
 ### Playground
