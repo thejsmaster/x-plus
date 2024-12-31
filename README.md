@@ -1,6 +1,5 @@
 ### Simple and Efficient State Management - Just 0.3kb Gzipped
 x-plus provides two functions to manage state for your react application.
-you can have as many stores as you want unlike redux. 
 
 x - use it to create a store.
 useX - use it to consume the state.
@@ -28,6 +27,22 @@ function App() {
 
 export default App;
 ```
+
+### compare with redux
+- it supports multiple stores unlike redux.
+- it's smaller than redux.
+- there are no actions to dispatch
+- option to reset the state to initial state.
+
+### compare with zustand
+- it's similar to zustand in many cases 
+- it has just a single function to get or set state. 
+
+## compare with mobx 
+- it treats state as immutable. 
+- its way smaller than mobx.
+- it works with hooks unlike mobx.
+- its faster than mobx.
 
 ### API
 
