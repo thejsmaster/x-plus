@@ -14,7 +14,7 @@ useX - use it to consume the state.
 ```typescript
 import { x, useX } from "x-plus";
 
-const countX = x({ count: 0 });
+const countX = x({ count: 0 }));
 
 function App() {
   const { count } = useX(countX);
@@ -25,6 +25,8 @@ function App() {
     </>
   );
 }
+
+
 
 export default App;
 ```

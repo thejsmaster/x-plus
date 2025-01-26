@@ -9,9 +9,12 @@ export function x<T>(state: T): ((
 } {
   let subs: any[] = [];
   let actualState: T = state;
+  recursiveDeepFreeze(actualState);
   const callSubs = () => {
+    recursiveDeepFreeze(actualState);
     subs.forEach((fn) => fn());
   };
+
   const fn = (...args: any[]) => {
     const oldState = actualState;
     if (args.length === 0) return actualState;
@@ -39,3 +42,11 @@ export default x;
 export function useX<T>(state: ReturnType<typeof x<T>>) {
   return useSyncExternalStore(state.subscribe, state.getState);
 };
+export function recursiveDeepFreeze<T>(obj: T): T {
+  Object.keys(obj).forEach((key) => {
+    if (typeof obj[key] === "object" && obj[key] !== null && !Object.isFrozen(obj[key])) {
+      recursiveDeepFreeze(obj[key]);
+    }
+  });
+  return Object.freeze(obj);
+}
