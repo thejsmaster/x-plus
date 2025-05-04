@@ -1,10 +1,10 @@
 {
   "name": "x-plus",
-  "version": "13.1.5",
+  "version": "13.1.6",
   "type": "module",
   "author": "Sean Freeman",
   "scripts": {
-    "build": "tsc index.ts --downlevelIteration && npm run minify",
+    "build": "tsc index.ts --declaration --declarationDir ./ --downlevelIteration && npm run minify && npm run test",
     "test": "jest",
     "minify": "terser ./index.js -o ./index.js --compress 'drop_console=true,pure_funcs=[\"console.log\"]' --mangle --toplevel"
   },

@@ -1,68 +1,75 @@
 import { i } from "immer-lite";
 import { useSyncExternalStore } from "react";
 
-export function x<T>(state: T): ((
-  newStateOrFunction?: T | ((oldState: T) => T | void)
-) => T) & {
-  subscribe: (fn: () => void) => () => void;
-  reset: () => void;
-  getState: () => T;
-  setState: (newState: T | ((oldState: T) => T)) => void;
-  update: (updater: (currentState: T) => void) => void;
-} {
-  let subs: any[] = [];
-  let actualState: T = state;
-  recursiveDeepFreeze(actualState);
-  const callSubs = () => {
-    recursiveDeepFreeze(actualState);
+export function x<T>(initialState: T) {
+  let subs: Set<Function> = new Set();
+  let state: T = initialState;
+  df(state);
+
+  const notify = () => {
+    df(state);
     subs.forEach((fn) => fn());
   };
-  const fn = (newStateOrFunction?: T | ((currentState: T) => T | void)) => {
-    if (newStateOrFunction === undefined) return actualState;
-    actualState =
-      typeof newStateOrFunction === "function"
-        ? fn.update(newStateOrFunction as (currentState: T) => void)
-        : fn.setState(newStateOrFunction);
-    return actualState;
+
+  const store = (newStateOrFn?: T | ((s: T) => T | void)) => {
+    if (newStateOrFn === undefined) return state;
+    state =
+      typeof newStateOrFn === "function"
+        ? store.update(newStateOrFn as (s: T) => void)
+        : store.setState(newStateOrFn);
+    return state;
   };
-  fn.setState = (...args: any[]) => {
-    const oldState = actualState;
-    actualState =
-      typeof args[0] === "function" ? args[0](actualState) : args[0];
-    if (oldState !== actualState) callSubs();
-    return actualState;
+
+  store.setState = (newState: T | ((s: T) => T)) => {
+    const oldState = state;
+    state =
+      typeof newState === "function" ? (newState as Function)(state) : newState;
+    if (oldState !== state) notify();
+    return state;
   };
-  fn.subscribe = (fn: () => void) => {
-    subs.push(fn);
+
+  store.subscribe = (fn: () => void) => {
+    subs.add(fn);
     return () => {
-      subs = subs.filter((sub) => sub !== fn);
+      subs.delete(fn);
     };
   };
-  fn.reset = () => {
-    actualState = state;
-    callSubs();
+
+  store.reset = () => {
+    state = initialState;
+    notify();
   };
-  fn.getState = () => actualState;
-  fn.update = (updater: (draft: T) => void) => {
+
+  store.getState = () => state;
+
+  store.update = (updater: (draft: T) => void) => {
     if (!i) throw new Error("immer-lite is not installed");
-    return fn.setState(i(actualState, updater));
+    return store.setState(i(state, updater));
   };
-  return fn;
+
+  return store;
 }
+
 export default x;
-export function useX<T>(state: ReturnType<typeof x<T>>) {
+
+export function useX<T>(store: ReturnType<typeof x<T>>) {
   if (!useSyncExternalStore) throw new Error("react 18+ is required");
-  const _state = useSyncExternalStore(state.subscribe, state.getState);
-  return [_state, state.setState, state.update, state.reset] as const;
+  return [
+    useSyncExternalStore(store.subscribe, store.getState),
+    store.setState,
+    store.update,
+    store.reset,
+  ] as const;
 }
-export function recursiveDeepFreeze(obj: any): any {
-  Object.keys(obj).forEach((key: any) => {
+
+export function df(obj: any): any {
+  Object.keys(obj).forEach((key) => {
     if (
       typeof obj[key] === "object" &&
       obj[key] !== null &&
       !Object.isFrozen(obj[key])
     ) {
-      recursiveDeepFreeze(obj[key]);
+      df(obj[key]);
     }
   });
   return Object.freeze(obj);

@@ -3,7 +3,7 @@
 /// <reference types="jest" />
 
 // Mock for immer-lite
-const { x, recursiveDeepFreeze } = require("../index");
+const { x, df } = require("../index");
 // We don't need to import these as they are globally available in Jest test files
 // const { expect, test, describe } = require("@jest/globals");
 
@@ -162,6 +162,18 @@ describe("x function", () => {
     // Use getState instead of calling with undefined
     expect(store.getState()).toEqual({ count: 5 });
   });
+  test("wen same state is set, it should not notify", () => {
+    const initialState = { count: 0 };
+    const store = x(initialState);
+    const mockSubscriber = jest.fn();
+
+    store.subscribe(mockSubscriber);
+    const newState = { count: 1 };
+    store.setState(newState);
+    expect(mockSubscriber).toHaveBeenCalledTimes(1);
+    store.setState(newState);
+    expect(mockSubscriber).toHaveBeenCalledTimes(1);
+  });
 });
 
 describe("recursiveDeepFreeze function", () => {
@@ -176,7 +188,7 @@ describe("recursiveDeepFreeze function", () => {
       },
     };
 
-    const frozen = recursiveDeepFreeze(obj);
+    const frozen = df(obj);
 
     expect(Object.isFrozen(frozen)).toBe(true);
     expect(Object.isFrozen(frozen.b)).toBe(true);
@@ -187,7 +199,7 @@ describe("recursiveDeepFreeze function", () => {
     const obj = { a: 1, b: { c: 2 } };
     Object.freeze(obj.b);
 
-    const frozen = recursiveDeepFreeze(obj);
+    const frozen = df(obj);
 
     expect(Object.isFrozen(frozen)).toBe(true);
     expect(Object.isFrozen(frozen.b)).toBe(true);
@@ -196,7 +208,7 @@ describe("recursiveDeepFreeze function", () => {
   test("should handle null values", () => {
     const obj = { a: null, b: { c: null } };
 
-    const frozen = recursiveDeepFreeze(obj);
+    const frozen = df(obj);
 
     expect(Object.isFrozen(frozen)).toBe(true);
     expect(Object.isFrozen(frozen.b)).toBe(true);
@@ -208,7 +220,7 @@ describe("recursiveDeepFreeze function", () => {
       b: { c: [4, 5, { d: 6 }] },
     };
 
-    const frozen = recursiveDeepFreeze(obj);
+    const frozen = df(obj);
 
     expect(Object.isFrozen(frozen)).toBe(true);
     expect(Object.isFrozen(frozen.a)).toBe(true);
@@ -225,7 +237,7 @@ describe("recursiveDeepFreeze function", () => {
       d: undefined,
     };
 
-    const frozen = recursiveDeepFreeze(obj);
+    const frozen = df(obj);
 
     expect(Object.isFrozen(frozen)).toBe(true);
   });

@@ -1,10 +1,11 @@
-export declare function x<T>(state: T): ((newStateOrFunction?: T | ((oldState: T) => T | void)) => T) & {
-    subscribe: (fn: () => void) => () => void;
-    reset: () => void;
-    getState: () => T;
-    setState: (newState: T | ((oldState: T) => T)) => void;
-    update: (updater: (currentState: T) => void) => void;
+export declare function x<T>(initialState: T): {
+    (newStateOrFn?: T | ((s: T) => T | void)): T;
+    setState(newState: T | ((s: T) => T)): T;
+    subscribe(fn: () => void): () => void;
+    reset(): void;
+    getState(): T;
+    update(updater: (draft: T) => void): T;
 };
 export default x;
-export declare function useX<T>(state: ReturnType<typeof x<T>>): readonly [T, (newState: T | ((oldState: T) => T)) => void, (updater: (currentState: T) => void) => void, () => void];
-export declare function recursiveDeepFreeze(obj: any): any;
+export declare function useX<T>(store: ReturnType<typeof x<T>>): readonly [T, (newState: T | ((s: T) => T)) => T, (updater: (draft: T) => void) => T, () => void];
+export declare function df(obj: any): any;
