@@ -1,11 +1,14 @@
+import { i } from "immer-lite";
 import { useSyncExternalStore } from "react";
 
 export function x<T>(state: T): ((
-  newStateOrFunction?: T | ((oldState: T) => T)
+  newStateOrFunction?: T | ((oldState: T) => T | void)
 ) => T) & {
-  subscribe: (fn: any) => () => void;
+  subscribe: (fn: () => void) => () => void;
   reset: () => void;
   getState: () => T;
+  setState: (newState: T | ((oldState: T) => T)) => void;
+  update: (updater: (currentState: T) => void) => void;
 } {
   let subs: any[] = [];
   let actualState: T = state;
@@ -14,13 +17,18 @@ export function x<T>(state: T): ((
     recursiveDeepFreeze(actualState);
     subs.forEach((fn) => fn());
   };
-
-  const fn = (...args: any[]) => {
+  const fn = (newStateOrFunction?: T | ((currentState: T) => T | void)) => {
+    if (newStateOrFunction === undefined) return actualState;
+    actualState =
+      typeof newStateOrFunction === "function"
+        ? fn.update(newStateOrFunction as (currentState: T) => void)
+        : fn.setState(newStateOrFunction);
+    return actualState;
+  };
+  fn.setState = (...args: any[]) => {
     const oldState = actualState;
-    if (args.length === 0) return actualState;
     actualState =
       typeof args[0] === "function" ? args[0](actualState) : args[0];
-
     if (oldState !== actualState) callSubs();
     return actualState;
   };
@@ -35,16 +43,23 @@ export function x<T>(state: T): ((
     callSubs();
   };
   fn.getState = () => actualState;
-  fn.setState = fn;
+  fn.update = (updater: (draft: T) => void) => {
+    return fn.setState(i(actualState, updater));
+  };
   return fn;
 }
 export default x;
 export function useX<T>(state: ReturnType<typeof x<T>>) {
-  return useSyncExternalStore(state.subscribe, state.getState);
-};
-export function recursiveDeepFreeze<T>(obj: T): T {
-  Object.keys(obj).forEach((key) => {
-    if (typeof obj[key] === "object" && obj[key] !== null && !Object.isFrozen(obj[key])) {
+  const _state = useSyncExternalStore(state.subscribe, state.getState);
+  return [_state, state.setState, state.update, state.reset] as const;
+}
+export function recursiveDeepFreeze(obj: any): any {
+  Object.keys(obj).forEach((key: any) => {
+    if (
+      typeof obj[key] === "object" &&
+      obj[key] !== null &&
+      !Object.isFrozen(obj[key])
+    ) {
       recursiveDeepFreeze(obj[key]);
     }
   });

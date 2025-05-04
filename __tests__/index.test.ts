@@ -1,0 +1,218 @@
+/* eslint-disable */
+// @ts-ignore
+/// <reference types="jest" />
+
+// Mock for immer-lite
+const { x, recursiveDeepFreeze } = require("../index");
+// We don't need to import these as they are globally available in Jest test files
+// const { expect, test, describe } = require("@jest/globals");
+
+jest.mock("immer-lite", () => ({
+  i: function (state, updater) {
+    // Simple implementation of immer-like functionality
+    const draft = { ...state };
+    updater(draft);
+    return draft;
+  },
+}));
+
+describe("x function", () => {
+  // Test initialization and basic state retrieval
+  test("should initialize with the given state", () => {
+    const initialState = { count: 0 };
+    const store = x(initialState);
+    expect(store()).toEqual(initialState);
+    expect(store.getState()).toEqual(initialState);
+  });
+
+  // Test setState with direct value
+  test("should update state with setState using a value", () => {
+    const initialState = { count: 0 };
+    const store = x(initialState);
+    const newState = { count: 1 };
+    store.setState(newState);
+    expect(store()).toEqual(newState);
+  });
+
+  // Test setState with function
+  test("should update state with setState using a function", () => {
+    const initialState = { count: 0 };
+    const store = x(initialState);
+    store.setState((state) => ({ count: state.count + 1 }));
+    expect(store()).toEqual({ count: 1 });
+  });
+
+  // Test calling the store with a new state value
+  test("should update state when called with a new state value", () => {
+    const initialState = { count: 0 };
+    const store = x(initialState);
+    const newState = { count: 1 };
+    store(newState);
+    expect(store()).toEqual(newState);
+  });
+
+  // Test calling the store with a function
+  test("should update state when called with a function", () => {
+    const initialState = { count: 0 };
+    const store = x(initialState);
+    store((state) => ({ count: state.count + 1 }));
+    expect(store()).toEqual({ count: 1 });
+  });
+
+  // Test the update method
+  test("should update state with the update method", () => {
+    const initialState = { count: 0 };
+    const store = x(initialState);
+    store.update((draft) => {
+      draft.count = 5;
+    });
+    expect(store()).toEqual({ count: 5 });
+  });
+
+  // Test subscription to state changes
+  test("should notify subscribers when state changes", () => {
+    const initialState = { count: 0 };
+    const store = x(initialState);
+    const mockSubscriber = jest.fn();
+
+    const unsubscribe = store.subscribe(mockSubscriber);
+
+    // Update state should trigger subscriber
+    store.setState({ count: 1 });
+    expect(mockSubscriber).toHaveBeenCalledTimes(1);
+
+    // No change in state should not trigger subscriber
+    store.setState({ count: 1 });
+    expect(mockSubscriber).toHaveBeenCalledTimes(1);
+
+    // Update again should trigger subscriber
+    store.setState({ count: 2 });
+    expect(mockSubscriber).toHaveBeenCalledTimes(2);
+
+    // Test unsubscribe
+    unsubscribe();
+    store.setState({ count: 3 });
+    expect(mockSubscriber).toHaveBeenCalledTimes(2); // Still 2, not 3
+  });
+
+  // Test reset functionality
+  test("should reset state to initial value", () => {
+    const initialState = { count: 0 };
+    const store = x(initialState);
+
+    store.setState({ count: 5 });
+    expect(store()).toEqual({ count: 5 });
+
+    store.reset();
+    expect(store()).toEqual(initialState);
+  });
+
+  // Test that reset notifies subscribers
+  test("should notify subscribers on reset", () => {
+    const initialState = { count: 0 };
+    const store = x(initialState);
+    const mockSubscriber = jest.fn();
+
+    store.subscribe(mockSubscriber);
+    store.setState({ count: 5 });
+    expect(mockSubscriber).toHaveBeenCalledTimes(1);
+
+    store.reset();
+    expect(mockSubscriber).toHaveBeenCalledTimes(2);
+  });
+
+  // Test that state is immutable (frozen)
+  test("should freeze the state to make it immutable", () => {
+    const initialState = { count: 0, nested: { value: 1 } };
+    const store = x(initialState);
+    const state = store.getState();
+
+    expect(Object.isFrozen(state)).toBe(true);
+    expect(Object.isFrozen(state.nested)).toBe(true);
+
+    // Should throw in strict mode, but we can check if the mutation had no effect
+    const originalCount = state.count;
+    try {
+      state.count = 10;
+    } catch (e) {
+      // In strict mode, this would throw
+    }
+    expect(state.count).toBe(originalCount);
+  });
+
+  // Test with undefined argument
+  test("should return current state when called with undefined", () => {
+    const initialState = { count: 0 };
+    const store = x(initialState);
+    store.setState({ count: 5 });
+
+    expect(store(undefined)).toEqual({ count: 5 });
+  });
+});
+
+describe("recursiveDeepFreeze function", () => {
+  test("should freeze objects recursively", () => {
+    const obj = {
+      a: 1,
+      b: {
+        c: 2,
+        d: {
+          e: 3,
+        },
+      },
+    };
+
+    const frozen = recursiveDeepFreeze(obj);
+
+    expect(Object.isFrozen(frozen)).toBe(true);
+    expect(Object.isFrozen(frozen.b)).toBe(true);
+    expect(Object.isFrozen(frozen.b.d)).toBe(true);
+  });
+
+  test("should handle already frozen objects", () => {
+    const obj = { a: 1, b: { c: 2 } };
+    Object.freeze(obj.b);
+
+    const frozen = recursiveDeepFreeze(obj);
+
+    expect(Object.isFrozen(frozen)).toBe(true);
+    expect(Object.isFrozen(frozen.b)).toBe(true);
+  });
+
+  test("should handle null values", () => {
+    const obj = { a: null, b: { c: null } };
+
+    const frozen = recursiveDeepFreeze(obj);
+
+    expect(Object.isFrozen(frozen)).toBe(true);
+    expect(Object.isFrozen(frozen.b)).toBe(true);
+  });
+
+  test("should handle arrays", () => {
+    const obj = {
+      a: [1, 2, 3],
+      b: { c: [4, 5, { d: 6 }] },
+    };
+
+    const frozen = recursiveDeepFreeze(obj);
+
+    expect(Object.isFrozen(frozen)).toBe(true);
+    expect(Object.isFrozen(frozen.a)).toBe(true);
+    expect(Object.isFrozen(frozen.b)).toBe(true);
+    expect(Object.isFrozen(frozen.b.c)).toBe(true);
+    expect(Object.isFrozen(frozen.b.c[2])).toBe(true);
+  });
+
+  test("should handle primitive values", () => {
+    const obj = {
+      a: 1,
+      b: "string",
+      c: true,
+      d: undefined,
+    };
+
+    const frozen = recursiveDeepFreeze(obj);
+
+    expect(Object.isFrozen(frozen)).toBe(true);
+  });
+});
