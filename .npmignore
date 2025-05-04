@@ -1,0 +1,5 @@
+__tests__/
+*.test.ts
+*.test.js
+tsconfig.test.json
+jest.config.js 

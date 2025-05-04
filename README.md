@@ -1,8 +1,10 @@
 ### Simple and Efficient State Management - Just 0.3kb Gzipped
 
-x-plus is the smallest state management library for react but can be used in aany javascript application. It's very simple and very straightforward.
+x-plus is a tiny, efficient library for effortless state management, perfect for React and beyond. At just 0.6kb gzipped, it delivers pure, efficient state handling without the bloat.
 
 ### How to use
+
+lets create a store called countX using `x` function.
 
 ```typescript
 import { x } from "x-plus";
@@ -10,51 +12,47 @@ import { x } from "x-plus";
 const countX = x({ count: 0 });
 ```
 
-You just created an immutable store with x.
+`getState` to get the current state.
 
 ```typescript
 countX.getState(); // { count: 0 }
 ```
 
-You can use **getState** to get the current state.
+`setState` to set the state to new value.
 
 ```typescript
 countX.setState({ count: 1 });
 ```
 
-You can use **setState** to set the state.
+In react component you can use **useX** hook to get the state and setState functions similar to **useState** hook.
+
+```typescript
+const [count, setCount] = useX(countX);
+```
+
+`reset` to reset the state to initial state.
 
 ```typescript
 countX.reset();
 ```
 
-You can use **reset** to reset the state to initial state.
+`subscribe` to get notified when state is changed.
 
 ```typescript
-countX.subscribe((state) => {
+const unsub = countX.subscribe((state) => {
   console.log(state);
 });
+unsub(); // you can unsubscribe from state changes.
 ```
 
-You can use **subscribe** to subscribe to state changes.
+### update with immer-lite
 
-```typescript
-const unsubscribe = countX.subscribe((state) => {
-  console.log(state);
-});
-unsubscribe();
+using [`immer-lite`](https://npmjs.com/package/immer-lite) you can also update the state directly using `update` function. you can see in this example that we are not returning new state but updating the state directly.
+for this you need to install `immer-lite` as a dependency.
+
+```bash
+npm install immer-lite
 ```
-
-You can unsubscribe from state changes.
-
-use it in a react component like this:
-
-```typescript
-  const [count, setCount] = useX(countX);
-}
-```
-
-you can use useX hook to get the state, setState similar to useState.
 
 ```typescript
 countX.update((state) => {
@@ -62,17 +60,7 @@ countX.update((state) => {
 });
 ```
 
-using `immer-lite` you can also **update** the state directly using update function. you can see in this example that we are not returning new state but updating the state directly.
-
-for this you need to install `immer-lite` as a dependency.
-
-```bash
-npm install immer-lite
-```
-
-### Stackblitz Example
-
-[stackblitz example](https://stackblitz.com/edit/vitejs-vite-aj3kdd?file=src%2Fcreate.ts,src%2FApp.tsx&terminal=dev)
+### [stackblitz example](https://stackblitz.com/edit/vitejs-vite-aj3kdd?file=src%2Fcreate.ts,src%2FApp.tsx&terminal=dev)
 
 ### Counter React App Example
 
@@ -94,24 +82,9 @@ function App() {
 export default App;
 ```
 
-### compare with redux
+### How is it different from other state management libraries?
 
-- it supports multiple stores unlike redux.
-- it's smaller than redux.
-- there are no actions to dispatch
-- option to reset the state to initial state.
-
-### compare with zustand
-
-- it's similar to zustand in many cases
-- it has just a single function to get or set state.
-
-## compare with mobx
-
-- it treats state as immutable.
-- its way smaller than mobx.
-- it works with hooks unlike mobx.
-- its faster than mobx.
+- it's very small.
 
 ### API
 

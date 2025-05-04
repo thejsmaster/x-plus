@@ -44,12 +44,14 @@ export function x<T>(state: T): ((
   };
   fn.getState = () => actualState;
   fn.update = (updater: (draft: T) => void) => {
+    if (!i) throw new Error("immer-lite is not installed");
     return fn.setState(i(actualState, updater));
   };
   return fn;
 }
 export default x;
 export function useX<T>(state: ReturnType<typeof x<T>>) {
+  if (!useSyncExternalStore) throw new Error("react 18+ is required");
   const _state = useSyncExternalStore(state.subscribe, state.getState);
   return [_state, state.setState, state.update, state.reset] as const;
 }
