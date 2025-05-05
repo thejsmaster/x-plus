@@ -1,6 +1,6 @@
 ## Easy and Simple State Management for react
 
-**x-plus** is a tiny and no nonsense state management library for react. It's just 0.5kb gzipped. It's alternative to redux, mobx, zustand, etc. It's easier and simpler to use as it's syntax is closer to useState hook.
+**x-plus** is a tiny and no nonsense state management library for react. It's <1kb gzipped. It's alternative to redux, mobx, zustand, etc. It's easier and simpler to use as it's syntax is closer to useState hook.
 
 ### Create a store
 
@@ -77,13 +77,16 @@ countX.update((state) => {
 - **update(state=>void)**; you can mutate state directly here.
 - **reset()**; resets the state to intial state.
 - **subscribe(fn)**; it calls the call back function whenever the state is changed so uou can keep track of state changes.
+- **effect(fn, depsFn?)**; it's like useEffect hook. if no depsFn is passed, it'll call the callback function whenever the state is changed. if depsFn is passed, it'll call the callback function only when the depsFn returns value is changed. if empty array is passed, it'll call the callback function only once.
+- **memo(fn, depsFn?)**; it's similar to effect except it can return any value which gets memoized.
+- **derive(fn, depsFn?)**; it's similar to memo.
 
 ### useX
 
 - **useX(store)**; returns an array of four items: current state of the store, setState function, update function, reset function.
 - **useX(store, resetOnUnmount)**; returns the current state of the store and resets the state to intial state when the component is unmounted. very useful sometimes. Sometimes you want to reset the state when the user navigates to another page.
 
-## storeFn (one in three)
+## storeFn (3 in 1)
 
 store is a function when called with no arguments, it works like getState function and returns the state. when passed a new state as an argument, it'll work like a setState function. and when passed a function, it'll function similar to update function.
 

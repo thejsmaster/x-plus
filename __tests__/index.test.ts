@@ -242,3 +242,91 @@ describe("recursiveDeepFreeze function", () => {
     expect(Object.isFrozen(frozen)).toBe(true);
   });
 });
+
+describe("effect", () => {
+  test("should return the value of the function", () => {
+    const store = x({ count: 0 });
+    const mockfn = jest.fn();
+    const result = store.effect(mockfn);
+    expect(mockfn).toHaveBeenCalledTimes(1);
+
+    store.setState({ count: 1 });
+    expect(mockfn).toHaveBeenCalledTimes(2);
+    store.setState({ count: 2 });
+    expect(mockfn).toHaveBeenCalledTimes(3);
+  });
+  test("should call effect only if the deps value is changed", () => {
+    const store = x({ count: 0 });
+    const mockfn = jest.fn();
+    const result = store.effect(mockfn, (state) => [state.count]);
+    store.setState({ count: 1 });
+    expect(mockfn).toHaveBeenCalledTimes(2);
+    store.setState({ count: 1 });
+    expect(mockfn).toHaveBeenCalledTimes(2);
+    store.setState({ count: 2 });
+    expect(mockfn).toHaveBeenCalledTimes(3);
+  });
+  test("should return the unsub function", () => {
+    const store = x({ count: 0 });
+    const mockfn = jest.fn();
+    const result = store.effect(mockfn, (state) => [state.count]);
+    expect(result.unsub).toBeDefined();
+    result.unsub();
+    store.setState({ count: 1 });
+    expect(mockfn).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("derive", () => {
+  test("should return the value of the function", () => {
+    const store = x({ count: 1 });
+    const result = store.derive((state) => state.count * 3);
+    expect(result.value).toEqual(3);
+    store.setState({ count: 2 });
+    expect(result.value).toEqual(6);
+  });
+  test("should return the unsub function", () => {
+    const store = x({ count: 1 });
+    const result = store.derive((state) => state.count * 3);
+    expect(result.unsub).toBeDefined();
+    result.unsub();
+    store.setState({ count: 2 });
+    expect(result.value).toEqual(3);
+  });
+});
+
+describe("memo", () => {
+  test("should return the value of the function", () => {
+    const store = x({ count: 1 });
+    const result = store.memo((state) => state.count * 3);
+    expect(result.value).toEqual(3);
+  });
+  test("when empty array deps are passed, it should return the value of the function only once", () => {
+    const store = x({ count: 1 });
+    const result = store.memo(
+      (state) => state.count * 3,
+      () => []
+    );
+    expect(result.value).toEqual(3);
+    store.setState({ count: 2 });
+    expect(result.value).toEqual(3);
+  });
+  test("when deps are passed, it should return the value of the function only when the deps value is changed", () => {
+    const store = x({ count: 1 });
+    const result = store.memo(
+      (state) => state.count * 3,
+      (state) => [state.count]
+    );
+    expect(result.value).toEqual(3);
+    store.setState({ count: 2 });
+    expect(result.value).toEqual(6);
+  });
+});
+
+describe("setup", () => {
+  test("should return the value of the function", () => {
+    const store = x({ count: 1 });
+    const result = store.setup((state) => state.count * 3);
+    expect(result.value).toEqual(3);
+  });
+});
