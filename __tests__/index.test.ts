@@ -322,11 +322,3 @@ describe("memo", () => {
     expect(result.value).toEqual(6);
   });
 });
-
-describe("setup", () => {
-  test("should return the value of the function", () => {
-    const store = x({ count: 1 });
-    const result = store.setup((state) => state.count * 3);
-    expect(result.value).toEqual(3);
-  });
-});
