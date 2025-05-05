@@ -1,42 +1,49 @@
-### Simple and Efficient State Management - Just 0.3kb Gzipped
+## Easy and Simple State Management for react
 
-x-plus is a tiny, efficient library for effortless state management, perfect for React and beyond. At just 0.6kb gzipped, it delivers pure, efficient state handling without the bloat.
+**x-plus** is a tiny and no nonsense state management library for react. It's just 0.5kb gzipped. It's alternative to redux, mobx, zustand, etc. It's easier and simpler to use as it's syntax is closer to useState hook.
 
-### How to use
-
-lets create a store called countX using `x` function.
+### Create a store
 
 ```typescript
 import { x } from "x-plus";
 
-const countX = x({ count: 0 });
+const store = x({ count: 0 }); // store is created
 ```
 
-`getState` to get the current state.
+### Access the store in react component
 
 ```typescript
-countX.getState(); // { count: 0 }
+const [count, setCount] = useX(store); // similar to useState
+
+<div onClick={() => setCount(count + 1)}>{count}</div>; // use in html
 ```
 
-`setState` to set the state to new value.
+### [stackblitz Counter example](https://stackblitz.com/edit/vitejs-vite-aj3kdd?file=src%2Fcreate.ts,src%2FApp.tsx&terminal=dev)
+
+### [Stackblitz Todo Example](https://stackblitz.com/edit/vitejs-vite-cmpt1fwc?file=src%2FTodo%2Ftodo.store.ts,src%2FTodo%2FTodo.tsx)
+
+### Counter React App Example
 
 ```typescript
-countX.setState({ count: 1 });
+import { x, useX } from "x-plus";
+
+// store
+const countX = x({ count: 0 }));
+
+function App() {
+  const [count, setCount] = useX(countX);
+  const incr = () => setCount({count: count + 1});
+  return (
+    <>
+      <h1 onClick={incr}>{count}</h1> <br />
+    </>
+  );
+}
+
+export default App;
 ```
 
-In react component you can use **useX** hook to get the state and setState functions similar to **useState** hook.
-
-```typescript
-const [count, setCount] = useX(countX);
-```
-
-`reset` to reset the state to initial state.
-
-```typescript
-countX.reset();
-```
-
-`subscribe` to get notified when state is changed.
+### subscribe: get notified when state is changed
 
 ```typescript
 const unsub = countX.subscribe((state) => {
@@ -60,51 +67,51 @@ countX.update((state) => {
 });
 ```
 
-### [stackblitz example](https://stackblitz.com/edit/vitejs-vite-aj3kdd?file=src%2Fcreate.ts,src%2FApp.tsx&terminal=dev)
+## API
 
-### Counter React App Example
+### Store
+
+- **getState()**; returns the current state of the store
+- **setState(newState)**; sets new state for the store
+- **setState((state)=>state)**; sets the new state with function
+- **update(state=>void)**; you can mutate state directly here.
+- **reset()**; resets the state to intial state.
+- **subscribe(fn)**; it calls the call back function whenever the state is changed so uou can keep track of state changes.
+
+### useX
+
+- **useX(store)**; returns an array of four items: current state of the store, setState function, update function, reset function.
+- **useX(store, resetOnUnmount)**; returns the current state of the store and resets the state to intial state when the component is unmounted. very useful sometimes. Sometimes you want to reset the state when the user navigates to another page.
+
+## storeFn (one in three)
+
+store is a function when called with no arguments, it works like getState function and returns the state. when passed a new state as an argument, it'll work like a setState function. and when passed a function, it'll function similar to update function.
 
 ```typescript
-import { x, useX } from "x-plus";
+const store = x({ count: 0 });
 
-const countX = x({ count: 0 }));
+//  similar to store.getState()
+store(); // { count: 0 }
 
-function App() {
-  const [count, setCount] = useX(countX);
-  const incr = () => setCount(count + 1);
-  return (
-    <>
-      <h1 onClick={incr}>{count}</h1> <br />
-    </>
-  );
-}
+// similar to store.setState({ count: 1 })
+store({ count: 1 }); // { count: 1 }
 
-export default App;
+// similar to store.update((state) => state.count++)
+store((state) => state.count++); // { count: 1 }
 ```
-
-### How is it different from other state management libraries?
-
-- it's very small.
-
-### API
-
-- const storeFn = x(object) returns a function with following methods :
-
-  - storeFn(); // get the current state
-  - storeFn(newStateOrFunction); // set the state
-    or
-  - storeFn.getState(); // get the current state
-  - storeFn.setState(newStateOrFunction); // set the state
-
-  - storeFn.reset(); // reset the state
-  - storeFn.subscribe(fn); // subscribe to state changes
-
-this function can be called with or without arguments.
-if called with arguments, it will set the state and return the new state.
-if called without arguments, it will return the current state.
-
-- useX(storeFn) returns a react hook that returns the current state.
 
 ## Contributing
 
 Contributions are always welcome! If you find a bug or want to add a feature, please open an issue or submit a pull request.
+
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+
+## Author
+
+This project is created by [Sean Freeman](https://github.com/thejsmaster).
+
+## Acknowledgements
+
+This project is inspired by simplicy of [zustand](https://github.com/pmndrs/zustand).

@@ -7,5 +7,5 @@ export declare function x<T>(initialState: T): {
     update(updater: (draft: T) => void): T;
 };
 export default x;
-export declare function useX<T>(store: ReturnType<typeof x<T>>): readonly [T, (newState: T | ((s: T) => T)) => T, (updater: (draft: T) => void) => T, () => void];
+export declare function useX<T>(store: ReturnType<typeof x<T>>, resetOnUnmount?: boolean): readonly [T, (newState: T | ((s: T) => T)) => T, (updater: (draft: T) => void) => T, () => void];
 export declare function df(obj: any): any;

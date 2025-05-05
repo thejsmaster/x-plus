@@ -1,5 +1,5 @@
 import { i } from "immer-lite";
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 
 export function x<T>(initialState: T) {
   let subs: Set<Function> = new Set();
@@ -52,8 +52,13 @@ export function x<T>(initialState: T) {
 
 export default x;
 
-export function useX<T>(store: ReturnType<typeof x<T>>) {
+export function useX<T>(
+  store: ReturnType<typeof x<T>>,
+  resetOnUnmount = false
+) {
   if (!useSyncExternalStore) throw new Error("react 18+ is required");
+  useEffect(() => resetOnUnmount && store.reset, []);
+
   return [
     useSyncExternalStore(store.subscribe, store.getState),
     store.setState,
