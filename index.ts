@@ -1,7 +1,7 @@
 import { i } from "immer-lite";
 import { useEffect, useSyncExternalStore } from "react";
 let listenToStoreAccess = false;
-const storesCreatedOrUsedOrCreated = new Set<any>();
+const storesCreatedOrUsed = new Set<any>();
 
 export function x<T>(initialState: T) {
   let subs: Set<Function> = new Set();
@@ -53,14 +53,12 @@ export function x<T>(initialState: T) {
     };
     result.unsub = store.subscribe(() => {
       const newDeps = depsFn ? depsFn(store()) : [];
-      if (oldDeps.some((dep, index) => dep !== newDeps[index]) || !depsFn) {
+      if (!depsFn || oldDeps.some((dep, index) => dep !== newDeps[index])) {
         result.value = fn(store());
         oldDeps = newDeps;
       }
     });
-    if (listenToStoreAccess) {
-      storesCreatedOrUsedOrCreated.add(store);
-    }
+
     return result;
   };
   store.memo = store.effect;
@@ -68,7 +66,7 @@ export function x<T>(initialState: T) {
 
   store.getState = () => {
     if (listenToStoreAccess) {
-      storesCreatedOrUsedOrCreated.add(store);
+      storesCreatedOrUsed.add(store);
     }
     return state;
   };
@@ -77,22 +75,13 @@ export function x<T>(initialState: T) {
     if (!i) throw new Error("immer-lite is not installed");
     return store.setState(i(state, updater), silent);
   };
-
+  if (listenToStoreAccess) {
+    storesCreatedOrUsed.add(store);
+  }
   return store;
 }
 
 export default x;
-
-export function effect(fn: () => void, stores: any[]) {
-  stores.forEach((store) => {
-    if (typeof store.subscribe === "function") {
-      store.subscribe(() => {
-        fn();
-      });
-    }
-  });
-  fn();
-}
 
 export function useX<T>(
   store: ReturnType<typeof x<T>>,
@@ -120,39 +109,3 @@ export function df(obj: any): any {
   });
   return Object.freeze(obj);
 }
-
-export function setUp<T>(fn: () => () => T) {
-  listenToStoreAccess = true;
-  const getState = fn(); // calculate the stores
-  listenToStoreAccess = false;
-  const storesUsed = new Set<any>(storesCreatedOrUsedOrCreated);
-  storesCreatedOrUsedOrCreated.clear();
-  const subscribe = () => {
-    const unsubs = Array.from(storesUsed).map((store) => {
-      if (typeof store.subscribe === "function") {
-        return store.subscribe(() => {
-          console.log(store.getState());
-        });
-      } else {
-        return () => {};
-      }
-    });
-    return () => unsubs.forEach((unsub) => unsub());
-  };
-
-  return {
-    getState,
-    subscribe,
-    reset: () => {
-      storesUsed.forEach((store) => {
-        store.reset();
-      });
-    },
-  };
-}
-
-export const useSetup = (fn: () => () => any, resetOnUnmount = false) => {
-  const { getState, subscribe, reset } = setUp(fn);
-  useEffect(() => resetOnUnmount && reset, []);
-  return useSyncExternalStore(subscribe, getState);
-};
