@@ -1,1 +1,108 @@
-"use strict";Object.defineProperty(exports,"__esModule",{value:!0}),exports.useSetup=void 0,exports.x=u,exports.effect=function(e,t){t.forEach((function(t){"function"==typeof t.subscribe&&t.subscribe((function(){e()}))})),e()},exports.useX=function(e,r){void 0===r&&(r=!1);if(!t.useSyncExternalStore)throw new Error("react 18+ is required");return(0,t.useEffect)((function(){return r&&e.reset}),[]),[(0,t.useSyncExternalStore)(e.subscribe,e.getState),e.setState,e.update,e.reset]},exports.df=o,exports.setUp=i;var e=require("immer-lite"),t=require("react"),r=!1,n=new Set;function u(t){var u=new Set,i=t;o(i);var c=function(){o(i),u.forEach((function(e){return e()}))},f=function(e){return void 0===e?f.getState():i="function"==typeof e?f.update(e):f.setState(e)};return f.setState=function(e,t){return void 0===t&&(t=!1),i===(i="function"==typeof e?e(i):e)||t||c(),i},f.subscribe=function(e){return u.add(e),function(){u.delete(e)}},f.reset=function(){i=t,c()},f.effect=function(e,t){var u=t?t(i):[],o={value:e(f()),unsub:function(){}};return o.unsub=f.subscribe((function(){var r=t?t(f()):[];!u.some((function(e,t){return e!==r[t]}))&&t||(o.value=e(f()),u=r)})),r&&n.add(f),o},f.memo=f.effect,f.derive=f.effect,f.getState=function(){return r&&n.add(f),i},f.update=function(t,r){if(void 0===r&&(r=!1),!e.i)throw new Error("immer-lite is not installed");return f.setState((0,e.i)(i,t),r)},f}function o(e){return Object.keys(e).forEach((function(t){"object"!=typeof e[t]||null===e[t]||Object.isFrozen(e[t])||o(e[t])})),Object.freeze(e)}function i(e){r=!0;var t=e();r=!1;var u=new Set(n);n.clear();return{getState:t,subscribe:function(){var e=Array.from(u).map((function(e){return"function"==typeof e.subscribe?e.subscribe((function(){})):function(){}}));return function(){return e.forEach((function(e){return e()}))}},reset:function(){u.forEach((function(e){e.reset()}))}}}exports.default=u;exports.useSetup=function(e,r){void 0===r&&(r=!1);var n=i(e),u=n.getState,o=n.subscribe,c=n.reset;return(0,t.useEffect)((function(){return r&&c}),[]),(0,t.useSyncExternalStore)(o,u)};
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.x = x;
+exports.useX = useX;
+exports.df = df;
+exports.effect = effect;
+var immer_lite_1 = require("immer-lite");
+var react_1 = require("react");
+function x(initialState) {
+    var subs = new Set();
+    var state = initialState;
+    df(state);
+    var notify = function () {
+        df(state);
+        subs.forEach(function (fn) { return fn(); });
+    };
+    var store = function (newStateOrFn) {
+        if (newStateOrFn === undefined)
+            return store.getState();
+        state =
+            typeof newStateOrFn === "function"
+                ? store.update(newStateOrFn)
+                : store.setState(newStateOrFn);
+        return state;
+    };
+    store.setState = function (newState, silent) {
+        if (silent === void 0) { silent = false; }
+        var oldState = state;
+        state =
+            typeof newState === "function" ? newState(state) : newState;
+        if (oldState !== state && !silent)
+            notify();
+        return state;
+    };
+    store.subscribe = function (fn) {
+        subs.add(fn);
+        return function () {
+            subs.delete(fn);
+        };
+    };
+    store.reset = function () {
+        state = initialState;
+        notify();
+    };
+    store.effect = function (fn, depsFn) {
+        var oldDeps = depsFn ? depsFn(state) : [];
+        var result = {
+            value: fn(store()),
+            unsub: function () { },
+        };
+        result.unsub = store.subscribe(function () {
+            var newDeps = depsFn ? depsFn(store()) : [];
+            if (oldDeps.some(function (dep, index) { return dep !== newDeps[index]; }) || !depsFn) {
+                result.value = fn(store());
+                oldDeps = newDeps;
+            }
+        });
+        if (listenToStoreAccess) {
+            storesCreatedOrUsedOrCreated.add(store);
+        }
+        return result;
+    };
+    store.memo = store.effect;
+    store.derive = store.effect;
+    store.getState = function () {
+        return state;
+    };
+    store.update = function (updater, silent) {
+        if (silent === void 0) { silent = false; }
+        if (!immer_lite_1.i)
+            throw new Error("immer-lite is not installed");
+        return store.setState((0, immer_lite_1.i)(state, updater), silent);
+    };
+    return store;
+}
+exports.default = x;
+function useX(store, resetOnUnmount) {
+    if (resetOnUnmount === void 0) { resetOnUnmount = false; }
+    if (!react_1.useSyncExternalStore)
+        throw new Error("react 18+ is required");
+    (0, react_1.useEffect)(function () { return (resetOnUnmount ? store.reset : undefined); }, []);
+    return [
+        (0, react_1.useSyncExternalStore)(store.subscribe, store.getState),
+        store.setState,
+        store.update,
+        store.reset,
+    ];
+}
+function df(obj) {
+    Object.keys(obj).forEach(function (key) {
+        if (typeof obj[key] === "object" &&
+            obj[key] !== null &&
+            !Object.isFrozen(obj[key])) {
+            df(obj[key]);
+        }
+    });
+    return Object.freeze(obj);
+}
+function effect(fn, stores) {
+    stores.forEach(function (store) {
+        if (typeof store.subscribe === "function") {
+            store.subscribe(function () {
+                fn();
+            });
+        }
+    });
+    fn();
+}

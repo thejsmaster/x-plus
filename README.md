@@ -1,6 +1,6 @@
-## Easy and Simple State Management for react
+## Easy and Simple State Management for React at 0.8kb
 
-**x-plus** is a tiny and no nonsense state management library for react. It's <1kb gzipped. It's alternative to redux, mobx, zustand, etc. It's easier and simpler to use as it's syntax is closer to useState hook.
+**x-plus** is a tiny and no nonsense state management library for react. It's alternative to redux, mobx, zustand, etc. It's easier and simpler to use as it's syntax is closer to useState hook.
 
 ### Create a store
 
@@ -43,6 +43,40 @@ function App() {
 export default App;
 ```
 
+### exploring the api
+
+```typescript
+const countX = x({ address: { street: "123 Main St" } });
+
+countX.getState(); // returns the current state of the store
+countX.setState({ address: { street: "street updated" } }); // sets the new state for the store
+
+countX.update((state) => (state.address.street = "new street")); // updates the state directly, you need to install immer-lite separately.
+
+countX.reset(); // resets the state to intial state.
+countX.getState(); // {address: {street: "123 Main St"}}
+
+const street = countX.memo((state) => state.address.street); // returns the memoized value of the state
+
+street.value; // "123 Main St"
+
+const effect = countX.effect(
+  () => {
+    console.log("street is changed");
+  },
+  (state) => [state.address.street]
+  // if you don't pass depsFn as second argument, it'll run whenever the Store is changed.
+  // if you pass ()=>[], then it'll run only once.
+); // it'll run the function passed as first argument whenever the deps change.
+effect.unsub(); // you can unsubscribe from effect. itll stop logging "street is changed" whenever the street is changed.
+
+const unsub = countX.subscribe((state) => {
+  console.log("state is changed", state);
+}); // logs "state is changed" whenever the state is changed.
+
+unsub(); // you can unsubscribe from state changes.
+```
+
 ### subscribe: get notified when state is changed
 
 ```typescript
@@ -50,6 +84,23 @@ const unsub = countX.subscribe((state) => {
   console.log(state);
 });
 unsub(); // you can unsubscribe from state changes.
+```
+
+## storeFn (3 in 1)
+
+store is a function when called with no arguments, it works like getState function and returns the state. when passed a new state as an argument, it'll work like a setState function. and when passed a function, it'll function similar to update function.
+
+```typescript
+const store = x({ count: 0 });
+
+//  similar to store.getState()
+store(); // { count: 0 }
+
+// similar to store.setState({ count: 1 })
+store({ count: 1 }); // { count: 1 }
+
+// similar to store.update((state) => state.count++)
+store((state) => state.count++); // { count: 1 }
 ```
 
 ### update with immer-lite
@@ -85,23 +136,6 @@ countX.update((state) => {
 
 - **useX(store)**; returns an array of four items: current state of the store, setState function, update function, reset function.
 - **useX(store, resetOnUnmount)**; returns the current state of the store and resets the state to intial state when the component is unmounted. very useful sometimes. Sometimes you want to reset the state when the user navigates to another page.
-
-## storeFn (3 in 1)
-
-store is a function when called with no arguments, it works like getState function and returns the state. when passed a new state as an argument, it'll work like a setState function. and when passed a function, it'll function similar to update function.
-
-```typescript
-const store = x({ count: 0 });
-
-//  similar to store.getState()
-store(); // { count: 0 }
-
-// similar to store.setState({ count: 1 })
-store({ count: 1 }); // { count: 1 }
-
-// similar to store.update((state) => state.count++)
-store((state) => state.count++); // { count: 1 }
-```
 
 ## Contributing
 

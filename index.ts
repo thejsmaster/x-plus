@@ -1,7 +1,5 @@
 import { i } from "immer-lite";
 import { useEffect, useSyncExternalStore } from "react";
-let listenToStoreAccess = false;
-const storesCreatedOrUsedOrCreated = new Set<any>();
 
 export function x<T>(initialState: T) {
   let subs: Set<Function> = new Set();
@@ -67,9 +65,6 @@ export function x<T>(initialState: T) {
   store.derive = store.effect;
 
   store.getState = () => {
-    if (listenToStoreAccess) {
-      storesCreatedOrUsedOrCreated.add(store);
-    }
     return state;
   };
 
@@ -77,29 +72,17 @@ export function x<T>(initialState: T) {
     if (!i) throw new Error("immer-lite is not installed");
     return store.setState(i(state, updater), silent);
   };
-
   return store;
 }
 
 export default x;
-
-export function effect(fn: () => void, stores: any[]) {
-  stores.forEach((store) => {
-    if (typeof store.subscribe === "function") {
-      store.subscribe(() => {
-        fn();
-      });
-    }
-  });
-  fn();
-}
 
 export function useX<T>(
   store: ReturnType<typeof x<T>>,
   resetOnUnmount = false
 ) {
   if (!useSyncExternalStore) throw new Error("react 18+ is required");
-  useEffect(() => resetOnUnmount && store.reset, []);
+  useEffect(() => (resetOnUnmount ? store.reset : undefined), []);
 
   return [
     useSyncExternalStore(store.subscribe, store.getState),
@@ -121,38 +104,13 @@ export function df(obj: any): any {
   return Object.freeze(obj);
 }
 
-export function setUp<T>(fn: () => () => T) {
-  listenToStoreAccess = true;
-  const getState = fn(); // calculate the stores
-  listenToStoreAccess = false;
-  const storesUsed = new Set<any>(storesCreatedOrUsedOrCreated);
-  storesCreatedOrUsedOrCreated.clear();
-  const subscribe = () => {
-    const unsubs = Array.from(storesUsed).map((store) => {
-      if (typeof store.subscribe === "function") {
-        return store.subscribe(() => {
-          console.log(store.getState());
-        });
-      } else {
-        return () => {};
-      }
-    });
-    return () => unsubs.forEach((unsub) => unsub());
-  };
-
-  return {
-    getState,
-    subscribe,
-    reset: () => {
-      storesUsed.forEach((store) => {
-        store.reset();
+export function effect(fn: () => void, stores: any[]) {
+  stores.forEach((store) => {
+    if (typeof store.subscribe === "function") {
+      store.subscribe(() => {
+        fn();
       });
-    },
-  };
+    }
+  });
+  fn();
 }
-
-export const useSetup = (fn: () => () => any, resetOnUnmount = false) => {
-  const { getState, subscribe, reset } = setUp(fn);
-  useEffect(() => resetOnUnmount && reset, []);
-  return useSyncExternalStore(subscribe, getState);
-};

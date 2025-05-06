@@ -3,7 +3,7 @@
 /// <reference types="jest" />
 
 // Mock for immer-lite
-const { x, df } = require("../index");
+const { x, df, effect } = require("../index");
 // We don't need to import these as they are globally available in Jest test files
 // const { expect, test, describe } = require("@jest/globals");
 
@@ -320,5 +320,19 @@ describe("memo", () => {
     expect(result.value).toEqual(3);
     store.setState({ count: 2 });
     expect(result.value).toEqual(6);
+  });
+});
+
+describe("effect", () => {
+  test("should call the effect function when the store is changed", () => {
+    const store1 = x({ count: 0 });
+    const store2 = x({ count: 0 });
+    const mockfn = jest.fn();
+    effect(mockfn, [store1, store2]);
+    expect(mockfn).toHaveBeenCalledTimes(1);
+    store1.setState({ count: 1 });
+    expect(mockfn).toHaveBeenCalledTimes(2);
+    store2.setState({ count: 1 });
+    expect(mockfn).toHaveBeenCalledTimes(3);
   });
 });
