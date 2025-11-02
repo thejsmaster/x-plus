@@ -1,6 +1,6 @@
-## Easy and Simple State Management for React at 0.8kb
+## Easy and Simple State Management for React at just 0.8kb
 
-**x-plus** is a tiny and no nonsense state management library for react. It's alternative to redux, mobx, zustand, etc. It's easier and simpler to use as it's syntax is closer to useState hook.
+**x-plus** is a tiny and no nonsense state management library for react. It's alternative to redux, mobx, zustand, etc. It's easier and simpler to use as it's syntax is familar with us all.
 
 ### Create a store
 
@@ -18,9 +18,8 @@ const [count, setCount] = useX(store); // similar to useState
 <div onClick={() => setCount(count + 1)}>{count}</div>; // use in html
 ```
 
-### [stackblitz Counter example](https://stackblitz.com/edit/vitejs-vite-aj3kdd?file=src%2Fcreate.ts,src%2FApp.tsx&terminal=dev)
-
-### [Stackblitz Todo Example](https://stackblitz.com/edit/vitejs-vite-cmpt1fwc?file=src%2FTodo%2Ftodo.store.ts,src%2FTodo%2FTodo.tsx)
+[stackblitz Counter example](https://stackblitz.com/edit/vitejs-vite-aj3kdd?file=src%2Fcreate.ts,src%2FApp.tsx&terminal=dev)
+[Stackblitz Todo Example](https://stackblitz.com/edit/vitejs-vite-cmpt1fwc?file=src%2FTodo%2Ftodo.store.ts,src%2FTodo%2FTodo.tsx)
 
 ### Counter React App Example
 
@@ -50,7 +49,10 @@ const countX = x({ address: { street: "123 Main St" } });
 
 countX.getState(); // returns the current state of the store
 countX.setState({ address: { street: "street updated" } }); // sets the new state for the store
-
+countX.setState((oldState) => ({
+  ...oldState,
+  address: { street: "street updpated" },
+})); // set state with function callback.
 countX.update((state) => (state.address.street = "new street")); // updates the state directly, you need to install immer-lite separately.
 
 countX.reset(); // resets the state to intial state.
@@ -69,12 +71,6 @@ const effect = countX.effect(
   // if you pass ()=>[], then it'll run only once.
 ); // it'll run the function passed as first argument whenever the deps change.
 effect.unsub(); // you can unsubscribe from effect. itll stop logging "street is changed" whenever the street is changed.
-
-const unsub = countX.subscribe((state) => {
-  console.log("state is changed", state);
-}); // logs "state is changed" whenever the state is changed.
-
-unsub(); // you can unsubscribe from state changes.
 ```
 
 ### subscribe: get notified when state is changed
@@ -103,7 +99,7 @@ store({ count: 1 }); // { count: 1 }
 store((state) => state.count++); // { count: 1 }
 ```
 
-### update with immer-lite
+## update with immer-lite
 
 using [`immer-lite`](https://npmjs.com/package/immer-lite) you can also update the state directly using `update` function. you can see in this example that we are not returning new state but updating the state directly.
 for this you need to install `immer-lite` as a dependency.

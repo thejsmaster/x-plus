@@ -323,16 +323,45 @@ describe("memo", () => {
   });
 });
 
-describe("effect", () => {
-  test("should call the effect function when the store is changed", () => {
-    const store1 = x({ count: 0 });
-    const store2 = x({ count: 0 });
+describe("pause and resume", () => {
+  test("should pause and resume the effect", () => {
+    const store = x({ count: 0 });
     const mockfn = jest.fn();
-    effect(mockfn, [store1, store2]);
+    const result = store.effect(mockfn, (state) => [state.count]);
+    result.pause();
+    store.setState({ count: 1 });
     expect(mockfn).toHaveBeenCalledTimes(1);
-    store1.setState({ count: 1 });
+    result.resume();
+    store.setState({ count: 2 });
     expect(mockfn).toHaveBeenCalledTimes(2);
-    store2.setState({ count: 1 });
-    expect(mockfn).toHaveBeenCalledTimes(3);
+  });
+  // test if the result has unsub, pause, value, resume
+  test("should have unsub, pause, value, resume", () => {
+    const store = x({ count: 0 });
+    const mockfn = jest.fn(({ count }) => count * 2);
+    const result = store.memo(mockfn, (state) => [state.count]);
+    expect(result.unsub).toBeDefined();
+    expect(result.pause).toBeDefined();
+    expect(result.resume).toBeDefined();
+    expect(result.value).toBe(0);
+    store.setState({ count: 1 });
+    expect(result.value).toBe(2);
+    result.pause();
+    store.setState({ count: 2 });
+    expect(result.value).toBe(2);
+    result.resume();
+    store.setState({ count: 3 });
+    expect(result.value).toBe(6);
   });
 });
+
+
+const store = x({address: {
+  city: "New York",
+  state: "NY",
+  zip: "10001",
+},
+});
+
+store.q("address").q("city").set("new city"); 
+store.q("address").q("zip").set("10002");

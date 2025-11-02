@@ -20,6 +20,8 @@ export function x<T>(initialState: T) {
     return state;
   };
 
+  store.q = qFromGetter(store, "", store);
+
   store.setState = (newState: T | ((s: T) => T), silent = false) => {
     const oldState = state;
     state =
@@ -45,20 +47,34 @@ export function x<T>(initialState: T) {
     depsFn?: (currentState: T) => any[]
   ) => {
     let oldDeps = depsFn ? depsFn(state) : [];
-    let result: { value: S; unsub: () => void } = {
+    let isPaused = false;
+    let result: {
+      value: S;
+      unsub: () => void;
+      pause: () => void;
+      resume: () => void;
+    } = {
       value: fn(store()),
       unsub: () => {},
+      pause: () => {
+        isPaused = true;
+      },
+      resume: () => {
+        isPaused = false;
+      },
     };
     result.unsub = store.subscribe(() => {
+      if (isPaused) return;
       const newDeps = depsFn ? depsFn(store()) : [];
-      if (oldDeps.some((dep, index) => dep !== newDeps[index]) || !depsFn) {
+      if (
+        oldDeps.some((dep, index) => dep !== newDeps[index]) ||
+        !depsFn ||
+        newDeps.length !== oldDeps.length
+      ) {
         result.value = fn(store());
         oldDeps = newDeps;
       }
     });
-    if (listenToStoreAccess) {
-      storesCreatedOrUsedOrCreated.add(store);
-    }
     return result;
   };
   store.memo = store.effect;
@@ -102,15 +118,4 @@ export function df(obj: any): any {
     }
   });
   return Object.freeze(obj);
-}
-
-export function effect(fn: () => void, stores: any[]) {
-  stores.forEach((store) => {
-    if (typeof store.subscribe === "function") {
-      store.subscribe(() => {
-        fn();
-      });
-    }
-  });
-  fn();
 }
